@@ -1,6 +1,6 @@
 # PLAN — climate-adaptation-guides (open community climate-resilience playbooks)
 
-> Status: Draft · Version: 0.1.0 · Last updated: 2026-06-28 · Owner: TBD (maintainer) · Lane: donated
+> Status: Draft · Version: 0.2.0 · Last updated: 2026-06-29 · Owner: TBD (maintainer) · Lane: donated
 
 ## Executive summary
 
@@ -61,6 +61,50 @@ project ships only as a generic public good. See *Problem & beneficiaries* and *
   substitute for a licensed engineer, clinician, lawyer, or financial professional, and they say
   so at every point where that line is crossed.
 
+## Competitive landscape & differentiation
+
+The adaptation-knowledge field is mature but splits cleanly into three groups, **none of which
+occupies our lane**. (Sources are read-only references, license-checked per use.)
+
+| Player | What it is | Strength | Gap vs. our niche |
+| --- | --- | --- | --- |
+| **U.S. Climate Resilience Toolkit (NOAA)** | Federal portal: "Steps to Resilience," Climate Explorer, case studies, tool DB | Authoritative, public-domain, data-rich, process framework | US-only; practitioner/decision-maker pitch, not "what do *we* do Monday"; not a forkable machine-readable corpus; English; politically/funding-vulnerable (federal hosting) |
+| **Georgetown Climate Center — Adaptation Clearinghouse** | 2,000+ curated resource database; tracks state/local plans; free | Huge, curated, sector pages, always free | A *library of documents*, not distilled playbooks; policymaker/professional audience; US-centric; not plain-language or equity-screened |
+| **C40 Knowledge Hub** | City-practitioner how-to guides; "Focused Adaptation" high-impact actions | Practical "how to," case studies, urban-tested, open to non-members | Big-city focus (excludes rural/small-town/informal); city-government audience; not a forkable open corpus; English |
+| **IPCC AR6 WGII** | The scientific assessment of impacts, adaptation, vulnerability | The authority; defines the maladaptation/limits/equity continuum | Written for policymakers; thousands of PDF pages; figures/tables restrictively licensed; zero local actionability |
+| **Red Cross Red Crescent Climate Centre** | City Heatwave Guide, Heat Toolkit, Heat Action Day | Equity/vulnerability-centered, operational, Global-South reach | Mostly heat-focused; scattered PDFs; not a structured/machine-readable corpus; not faceted by zone × actor |
+| **Ready.gov (FEMA)** | Hazard-prep pages + social-media toolkits (heat/flood/wildfire) | Plain-language, public-domain, household-actionable, trusted | Household/individual prep, not community/institutional adaptation; generic-US, not region-specific; no equity/maladaptation framing |
+| **UNDRR / Sendai / PreventionWeb**; **EU Climate-ADAPT (EEA)**; **ND-GAIN** | DRR framework + portal; curated EU adaptation DB; country vulnerability/readiness index | Global/region authorities; rigorous | Framework/governance/measurement level, not neighbourhood actions; document-heavy; region-bounded |
+
+**Landscape summary.** The field is **(a) authoritative-but-unactionable** science/frameworks
+(IPCC, UNDRR, ND-GAIN), **(b) curated document libraries** (Georgetown, Climate-ADAPT, C40), and
+**(c) plain-language-but-generic** household prep (Ready.gov) or single-hazard operational kits
+(Red Cross heat). **No incumbent is simultaneously open-licensed + machine-readable + plain-language
++ faceted by hazard × actor × zone + maladaptation-and-equity-screened + multilingual + region-aware.**
+That intersection is the open lane.
+
+**Our differentiator — the playbook unit.** The single strongest differentiator is the **playbook
+unit: one concrete adaptation action × one actor × one climate zone, with the maladaptation trap
+named inline** — the only artifact in the landscape shaped like the decision a local actor actually
+faces, and (uniquely) **open, forkable, machine-readable, equity- and maladaptation-screened, and
+multilingual**. Reinforcing differentiators:
+
+- **Maladaptation + equity + non-partisan triple-screen, CI-enforced** — a structural quality bar no
+  incumbent has; turns IPCC's maladaptation *concept* into a shippable *gate* with the trap named at
+  the point of action ("AC-only response → grid strain + worse urban heat island"; "seawall →
+  downstream risk-shift").
+- **Open + machine-readable + forkable (MIT / CC-BY-4.0, validated JSON export)** — adopt-and-run,
+  self-host, no lock-in; survives the funding/political shocks that threaten federal portals.
+- **Privacy-absolute** — zero telemetry/PII, CSP `connect-src 'none'`, egress E2E — a trust asset for
+  frontline/vulnerable users wary of surveillance.
+- **Accessibility + plain-language as gates** — WCAG 2.2 AA + multi-AT manual audit, plus a CI
+  readability gate, beats every incumbent site reviewed.
+- **Honest, outcome-based, non-vanity metrics + transparent per-source `reusePermitted` provenance** —
+  a credibility moat vs. advocacy-flavoured or download-counting incumbents, and a trust signal that
+  lets a downstream reuser re-cite confidently.
+- **The under-served middle** — small clinics, schools, mutual-aid groups, small local-gov: too small
+  for C40's big-city framing, too institutional for Ready.gov's household tips.
+
 ## Problem & beneficiaries
 
 **The problem.** The authoritative knowledge base for climate adaptation — IPCC AR6 WGII, the US
@@ -106,6 +150,12 @@ endorsement is required before the *Definition of Shipped* is met.
   so users get guidance relevant to *their* context, not a global average.
 - Enforce **accuracy + maladaptation + equity review** on every playbook as a hard gate, with
   **credentialed expert sign-off** wherever a playbook touches a high-stakes sub-domain.
+- Make **currency machine-checkable**: every source is **edition-pinned** (assessment cycle, e.g.
+  AR6 vs AR7, NCA5 vs NCA6), archived (snapshot URL + content-hash), and every quantitative claim is
+  anchored to a specific source — so staleness and traceability are detectable mechanically.
+- Make **plain language a hard, gated quality attribute** (a CI readability/reading-grade check),
+  not just an aspiration — the corpus exists to be usable by low-capacity, low-English-proficiency
+  actors.
 - Keep the project rigorously **non-partisan and action-first**: evidence-based, no-regrets /
   low-regret actions; no blame, attribution debate, or partisan policy advocacy.
 - Ship the corpus as both a **human-readable static site** and a **machine-readable export**, with
@@ -141,13 +191,14 @@ privacy/measurement trade-off.
 | Outcome | Baseline | Target (first 12 months post-launch) | How measured (privacy-preserving) |
 | --- | --- | --- | --- |
 | Reviewed playbooks shipped (accuracy + maladaptation + equity reviewed) | 0 | ≥ 12 playbooks across ≥ 3 hazards, each source-cited + signed off | In-repo review log |
-| Hazards × climate-zone coverage | 0 | ≥ 3 hazards each covered for ≥ 2 distinct climate zones/regions | Coverage matrix in repo |
+| Hazards × climate-zone coverage | 0 | ≥ 3 hazards each covered for ≥ 2 distinct climate zones/regions — a zone counts as "covered" only when **≥ 1 region-appropriate source** is cited (not merely a zone-matched US/EU source) | Coverage matrix + per-pack source-geography declaration in repo |
+| Plain-language readability | n/a | 100% of playbooks meet the agreed readability/reading-grade target (per the plain-language ADR) | CI readability gate + review log |
 | Expert sign-offs on escalated sub-domains | 0 | 100% of high-stakes-touching playbooks carry a credentialed expert sign-off | Review log (named credential) |
 | Partner communities/orgs adopting or endorsing | 0 | ≥ 1 named partner adopts; goal 3 | Signed letters of support / MOUs (manual record) |
 | Languages fully localized (UI + ≥ 1 playbook) | 1 (en) | ≥ 2 languages, translations accuracy-reviewed | Translation completeness check in CI + review log |
 | Maladaptation-screen coverage | 0 | 100% of playbooks carry a completed maladaptation + equity screen | Review log field, CI-enforced presence |
 | Source license clearance | n/a | 100% of cited sources have a recorded, verified license/terms; 0 verbatim reuse of restricted text/figures | Provenance log + CI citation/license check |
-| Communities reached (adopter-reported, opt-in) | 0 | ≥ 2,000 distinct community actors/users reached (denominator: distinct actors, not page views or downloads) over a rolling 12-month window | Adopter self-report via standard template (no in-app tracking) |
+| Communities reached (adopter-reported, opt-in) | 0 | **Aspirational / best-effort:** ≥ 2,000 distinct community actors/users reached (denominator: distinct actors, not page views or downloads) over a rolling 12-month window. With zero telemetry and self-report only, this figure is explicitly best-effort and unverifiable in the strict sense — it is a directional goal, not a hard gate | Adopter self-report via standard template (no in-app tracking) |
 | Privacy posture | n/a | 0 telemetry endpoints, 0 third-party trackers, 0 PII fields | Static CI audit + runtime network-interception E2E (CSP `connect-src 'none'`) |
 
 We deliberately avoid vanity metrics (page views, stars, downloads alone). "Communities reached"
@@ -163,12 +214,14 @@ delivered").
 ## Scope
 
 **In scope.**
-- A **playbook content schema** (hazard, actor, climate-zone/region applicability, language,
-  action steps, options-by-scale/budget, equity considerations, maladaptation warnings,
-  success-measures, source citations, review + expert-sign-off status, license).
+- A **playbook content schema** (hazard, actor, climate-zone/region applicability, **jurisdiction /
+  context caveats**, language, action steps, options-by-scale/budget, equity considerations,
+  maladaptation warnings, success-measures, **claim-anchored** source citations with **edition
+  pinning** + **archived snapshots**, review + expert-sign-off status, license).
 - An **authoring + validation pipeline**: structured Markdown/MDX + frontmatter, CI checks for
   schema validity, required citations, license clearance, dead links, review/sign-off completeness,
-  and presence of maladaptation + equity + non-partisan screens.
+  presence of maladaptation + equity + non-partisan screens, a **plain-language readability gate**,
+  and a **source-edition / archived-snapshot presence** check.
 - A **static browsable site** with hazard × actor × climate-zone faceted navigation; a
   **machine-readable export** (JSON) of the whole corpus; **print/offline-friendly** outputs.
 - **Provenance + review log** for every playbook (sources, retrieval dates, reviewers, expert
@@ -213,7 +266,35 @@ reusability, and print-friendliness rather than runtime offline emergency use. (
 - **i18n layer:** UI message catalogs per locale; playbooks keyed by `(playbookId, lang)`;
   build-time completeness validation; safe fallback to English.
 - **CI/build:** pnpm workspace; lint, typecheck, unit, schema validation, citation/license check,
-  link check, a11y, and a no-telemetry/no-PII audit.
+  link check, a11y, a **plain-language readability gate**, a **source-edition + archived-snapshot
+  presence** check, and a no-telemetry/no-PII audit.
+
+**Authoring assistance (Claude API leverage — donated-lane drafting aid, human-gated).** Claude is
+used as a *drafting accelerator only*, never as a decider, mapping directly onto the project's
+guardrails and `CLAUDE.md`. The corpus is high-volume distillation work where this leverage is real:
+
+1. **First-draft distillation.** Given pasted/linked *paraphrasable* authoritative text (NOAA CRT /
+   CDC / IPCC), Claude drafts the `why/steps/measuringSuccess` sections at a target reading level —
+   turning a long PDF into a Monday-action draft for a human to verify claim-by-claim.
+2. **Region/zone re-drafting.** Take an approved playbook and re-draft it for a different zone/actor,
+   **inserting `[NEEDS REGION-SPECIFIC SOURCE]` markers** everywhere the source basis changes — to
+   fill the hazard × actor × zone matrix without over-generalizing a US-shaped source.
+3. **Maladaptation / equity pre-screen assistant.** Claude *proposes* candidate maladaptation traps
+   and equity gaps against the three screens for a human to confirm or reject (it raises recall on
+   the hardest review step; **it suggests, it never approves**).
+4. **Plain-language + accuracy-preserving translation drafts** for the i18n lane, always re-checked by
+   a speaker + domain reviewer.
+
+**Hard limits on the assistant (enforced by humans, not the model):** scientific accuracy is
+**sourced, not generated** — **no fabricated projections, thresholds, statistics, or "typical"
+numbers**; if a source doesn't support it, it doesn't ship. **Uncertainty is flagged, not smoothed**
+(IPCC's own finding is that effectiveness varies by time and place — never present confident global
+universals). **Region-correctness is human-verified** (Claude may *propose* zone applicability; a
+reviewer confirms the source basis actually covers that jurisdiction). **Non-partisan + factual
+framing is a human sign-off.** The **scope line is absolute** — Claude never emits treatment
+instructions, structural/engineering designs, legal/insurance determinations, or real-time emergency
+direction; it writes `whenToCallAProfessional` pointers a human verifies. **No self-approval** —
+Claude is never `approvedBy`; credentialed expert sign-off is a human credential recorded with a name.
 
 **Tech stack.** TypeScript, ESM, pnpm workspaces; static site generator (TBD by ADR); static
 hosting (GitHub Pages / Netlify / Cloudflare Pages — no app server). Testing: unit (Vitest),
@@ -227,18 +308,29 @@ Playbook {
   title: localized string
   hazard: enum                // heat | urban-flooding | coastal-storm | drought-water | wildfire-smoke | ...
   actor: enum                 // local-gov | community-org | school | clinic | neighbourhood | household | ...
-  appliesTo: zoneTags[]       // climate zone / region applicability (advisory, not geolocation)
+  appliesTo: zoneTags[]       // climate-zone scoping ONLY — advisory, not geolocation, not jurisdiction
+  contextCaveats: {           // the region/jurisdiction gap: what a climate zone does NOT encode  (REQUIRED)
+    jurisdiction,             // governance / legal context the playbook assumes (e.g. "US local-gov")
+    assumptions,              // infrastructure, building stock, water rights, tenure assumptions
+    transferabilityNote       // explicit "may not transfer to a zone-matched but institutionally different region"
+  }
   scaleOptions: { lowCost, mediumCost, higherCapacity }   // options by budget/capacity, no products named
   sections: {
     why,                      // the risk this addresses (cited)
     whoItsFor, prerequisites,
     steps[],                  // the actionable playbook
-    equityConsiderations,     // who is most at risk; how not to leave them behind  (REQUIRED)
-    maladaptationWarnings,    // documented traps that make things worse           (REQUIRED)
-    whenToCallAProfessional,  // the scope line: engineer/clinician/lawyer/finance  (REQUIRED)
+    equityConsiderations,     // who is most at risk; how not to leave them behind; tests equity-MALADAPTATION
+                              //   (e.g. cooling centre unreachable without transport; green gentrification)  (REQUIRED)
+    maladaptationWarnings,    // documented traps that make things worse, named inline                 (REQUIRED)
+    whenToCallAProfessional,  // the scope line: engineer/clinician/lawyer/finance                     (REQUIRED)
+    activeEmergencyNote,      // distinct from the pro-advice line: "in an active emergency follow your
+                              //   local emergency management / official alerts — this is preparation,
+                              //   not real-time instruction"                                          (REQUIRED)
     measuringSuccess          // how a community knows it worked
   }
-  sources: Citation[]         // { org, title, url, retrievedDate, sourceLicense, reusePermitted }
+  claims: Claim[]             // per-claim anchoring: each quantitative/threshold claim -> sourceRef    (REQUIRED)
+                              //   { text, sourceRef, quantitative: bool }  — reviewer attests every numeric claim maps to a source
+  sources: Citation[]         // see Citation below
   reviewStatus: "draft" | "in-review" | "approved"
   reviewedBy: string          // domain reviewer (author of record)
   approvedBy: string          // distinct approver; MUST differ from reviewedBy (no self-approval)
@@ -252,9 +344,22 @@ Playbook {
   }
   reviewLogRef: string        // PR-tied, append-only review-log entry
   lastReviewed: date
+  supersededBy?: string       // deprecation pointer: id of the playbook that replaces this one
+  staleFlag?: boolean         // surfaced to USERS as a visible "last reviewed / may be stale" badge
   lang: string
   contentLicense: "CC-BY-4.0"
   contentVersion: string
+}
+
+Citation {
+  org, title, url
+  retrievedDate                // when we last fetched it
+  sourceEdition: string        // REQUIRED — assessment cycle / edition (e.g. "AR6 WGII", "NCA5") so
+                               //   staleness is detectable mechanically, not only by lastReviewed age
+  archivedSnapshotUrl: string  // REQUIRED — Wayback / Perma.cc archive of the cited version
+  contentHash: string          // hash of the retrieved text, so SILENT upstream edits to a live URL
+                               //   (e.g. a CDC heat threshold changed at the same URL) are detectable
+  sourceLicense, reusePermitted
 }
 ```
 
@@ -266,7 +371,11 @@ Playbook {
 4. Hosting target and content-versioning strategy.
 5. Print/offline output approach (print CSS vs. build-time PDF).
 6. Climate-zone/region taxonomy (e.g. Köppen-Geiger zones and/or IPCC AR6 reference regions) used
-   for `appliesTo` — picked from an authoritative, openly-licensed classification.
+   for `appliesTo` — picked from an authoritative, openly-licensed classification — **plus the
+   `contextCaveats`/jurisdiction overlay** that records the governance/infrastructure context a
+   climate zone cannot encode.
+7. **Plain-language readability metric + target** (and how it is checked in CI across languages,
+   given reading-grade scores are English-biased) — so "plain-language" is a measurable gate.
 
 **Decision ordering.** ADR #1 (content format) and ADR #6 (zone taxonomy) are decided **before**
 the playbook schema is finalized and before content is authored at scale — both are inputs to the
@@ -309,6 +418,26 @@ content — hence the paraphrase-and-cite default.
 an openly-licensed, authoritative classification (e.g. Köppen-Geiger maps published under an open
 license, and/or IPCC AR6 reference regions) — recorded with its own license/provenance.
 
+**Climate zone ≠ adaptation context (region/jurisdiction rule).** `appliesTo` is **advisory
+climate-zone scoping only**. Köppen-Geiger captures *climate*, but adaptation is driven by
+governance, infrastructure, building stock, water rights, tenure, and jurisdiction — which a climate
+zone does not encode. Two Cfa cities (a US Gulf city vs. a South Asian megacity) need very different
+flooding playbooks. Every playbook therefore records `contextCaveats` (jurisdiction + assumptions +
+transferability note), and a zone is **not counted as "covered"** in the coverage matrix until at
+least one **region-appropriate** source is cited — not merely a zone-matched US/EU source. Each pack
+carries a **source-geography declaration**, an explicit counter to the structural bias toward
+US/EU/UN-English sources versus the disproportionately Global-South equity beneficiaries.
+
+**Source currency & integrity (edition-pinned, archived, claim-anchored).** Because IPCC's own
+finding is that an adaptation effective now "might not work in 20 years, or in other places," currency
+is the core risk. Every `Citation` records a **`sourceEdition`** (assessment cycle — AR6 vs a future
+AR7, NCA5 vs NCA6) so staleness is mechanically detectable, an **archived-snapshot URL**
+(Wayback/Perma.cc) plus a **content-hash** so *silently updated* guidance at a live URL is visible
+(the link-checker catches dead links but not same-URL edits), and **per-claim anchoring** so every
+quantitative/threshold claim traces to a specific source rather than the playbook's `sources[]` bag.
+CI asserts presence of `sourceEdition` + archived snapshot; the reviewer attests every numeric claim
+is mapped.
+
 **Privacy / PII stance.** **Zero PII.** No accounts, analytics, telemetry, third-party scripts, or
 cookies beyond what static hosting requires. The site asks users to self-select hazard/actor/region
 client-side; this selection is **never transmitted or stored server-side** (no geolocation, no
@@ -319,9 +448,24 @@ carries a **non-partisan screen**: actions must be supported by the cited author
 base, framed as practical no-/low-regret measures, and free of blame, attribution argument, or
 partisan policy advocacy. The screen result is recorded in the review log.
 
+**Distributive / relocation actions (managed retreat, buyouts, zoning).** Some adaptation actions —
+managed retreat, buyouts, zoning, insurance — are *intensely* distributive and political. Financial
+and insurance dimensions remain out of scope (omit or mark "not advice" + link official guidance), but
+managed retreat is **adaptation-core, not financial-only**: it is described **factually only**
+(the options, who decides, who bears the cost) and **never advocated**, and it is a non-partisan-screen
+focus item.
+
 **Attribution & endorsement.** Source agencies are credited per playbook and in a credits page. We
 do **not** imply endorsement by any cited body. A prominent disclaimer states the corpus is not an
 official government/agency product and is **not professional advice**.
+
+**Two distinct disclaimers.** The professional-advice line ("not a substitute for a licensed
+engineer/clinician/lawyer/financial professional") is separate from a distinct **active-emergency
+banner**: *"In an active emergency, follow your local emergency management and official alerts — this
+is preparation guidance, not real-time instruction."* Because users will reach for a cooling-centre or
+flood playbook *mid-event*, this banner (the climate analog of a medical disclaimer) is a required,
+CI-checked playbook element, surfaced visibly in the rendered site, not folded into the
+professional-advice line.
 
 ## Quality, review & risk gates
 
@@ -331,21 +475,34 @@ can waste resources or create false safety.
 
 **Required reviews before a deed is "done":**
 - **Code/site tasks:** maintainer code review + CI green (lint, typecheck, unit, schema validation,
-  citation/license check, link check, a11y, no-telemetry/no-PII audit).
+  citation/license check, link check, a11y, **plain-language readability gate**, **source-edition +
+  archived-snapshot presence check**, no-telemetry/no-PII audit).
 - **Content tasks (medium risk):** a domain reviewer verifies every claim against the cited
-  authoritative sources, and the playbook passes **three mandatory screens**:
+  authoritative sources (**every quantitative/threshold claim mapped to a specific source via the
+  `claims[]` anchors**, against the **edition-pinned** citation), confirms the source basis actually
+  covers the claimed jurisdiction (not just the climate zone), and the playbook passes **three
+  mandatory screens**:
   1. **Maladaptation screen** — does any recommended action plausibly increase vulnerability
      (shifting risk in space/time, lock-in, equity harm, environmental harm, grid/water strain)?
      Documented traps must be named in the playbook itself.
   2. **Equity screen** — who is most at risk; could the action leave them behind or harm them; is
-     the equity section present and substantive?
-  3. **Non-partisan screen** — action-first, evidence-based, no blame/attribution/advocacy.
+     the equity section present and substantive? Because IPCC frames maladaptation and equity as the
+     same continuum, this screen explicitly tests for **equity-maladaptation** (e.g. cooling centres
+     unreachable without transport; green gentrification displacing the residents the greening was
+     meant to protect) rather than treating equity and maladaptation as independent.
+  3. **Non-partisan screen** — action-first, evidence-based, no blame/attribution/advocacy; any
+     distributive/relocation action (managed retreat, buyout, zoning) described factually, never
+     advocated.
   - **Role separation & no self-approval.** Author (`reviewedBy`) and approver (`approvedBy`) must
     be **distinct people**. The domain-reviewer bar: demonstrable climate-adaptation/resilience
     competence.
   - **Scope-line enforcement.** No high-stakes engineering designs, medical treatment, or
     legal/financial advice — the `whenToCallAProfessional` section must be present and correct; we
-    link out rather than improvise.
+    link out rather than improvise. The distinct **`activeEmergencyNote`** ("follow local emergency
+    management / official alerts in an active event — this is preparation, not real-time instruction")
+    must also be present and correct.
+  - **Plain-language gate.** Every playbook must meet the agreed readability/reading-grade target
+    (ADR #7), checked in CI — "plain-language" is enforced, not aspirational.
 - **Expert sign-off (escalates to high risk):** a playbook touching a high-stakes sub-domain
   requires a **credentialed expert** sign-off recorded with their credential, e.g.:
   - structural/flood/coastal works → **licensed civil/structural/coastal engineer**;
@@ -384,33 +541,44 @@ Phased; each phase has measurable exit criteria. M0 is a thin cold-start foundat
 
 - **M0 — Foundation & cold-start (thin slice).**
   Goal: the schema, pipeline, and one fully-reviewed sample playbook.
-  Exit criteria: **content-format ADR (#1) and zone-taxonomy ADR (#6) recorded before** the
-  playbook schema + provenance/review-log + three-screen format are finalized; site-generator,
-  export-shape, hosting, and print ADRs recorded; repo builds via pnpm; CI runs lint/typecheck/
-  unit/schema-validation/citation+license-check/link-check/axe and a no-telemetry audit
-  (CSP `connect-src 'none'` + runtime network-interception E2E); **one sample playbook**
-  ("extreme-heat community cooling centre") renders from the schema, fully source-cited, with all
-  three screens completed and domain + (heat-health) expert sign-off recorded.
+  Exit criteria: **content-format ADR (#1), zone-taxonomy + jurisdiction-overlay ADR (#6), and
+  plain-language readability ADR (#7) recorded before** the playbook schema + provenance/review-log +
+  three-screen format are finalized; site-generator, export-shape, hosting, and print ADRs recorded;
+  the schema includes `contextCaveats`/jurisdiction, per-claim `claims[]` anchoring, the distinct
+  `activeEmergencyNote`, and a `Citation` with `sourceEdition` + `archivedSnapshotUrl` + `contentHash`,
+  plus a `supersededBy`/stale-flag deprecation path; repo builds via pnpm; CI runs lint/typecheck/
+  unit/schema-validation/citation+license-check/**source-edition+archived-snapshot presence**/
+  **plain-language readability**/link-check/axe and a no-telemetry audit (CSP `connect-src 'none'` +
+  runtime network-interception E2E); **one sample playbook** ("extreme-heat community cooling centre")
+  renders from the schema, fully source-cited (edition-pinned, claim-anchored), with the active-emergency
+  banner and a visible "last reviewed / may be stale" badge, all three screens completed (equity screen
+  testing equity-maladaptation), and domain + (heat-health) expert sign-off recorded.
 
 - **M1 — Pipeline & first region/hazard pack.**
   Goal: the real authoring/delivery loop and a first coherent pack for one climate zone.
-  Exit criteria: authoring + validation tooling usable by contributors; static site with hazard ×
-  actor × zone faceted navigation; machine-readable JSON export validates; print/offline output per
-  playbook; ≥ 3 playbooks for **one** climate zone, each reviewed + screened (expert sign-off where
-  escalated); WCAG 2.2 AA pass with manual AT audit.
+  Exit criteria: authoring + validation tooling usable by contributors, shipped early as a
+  **playbook stub / contribution template + authoring CLI** so partners/translators can fork-and-fill
+  (operationalizes low-lock-in, de-risks bus-factor); static site with hazard × actor × zone faceted
+  navigation; machine-readable JSON export validates; print/offline output per playbook; ≥ 3 playbooks
+  for **one** climate zone, each reviewed + screened (expert sign-off where escalated), each carrying a
+  **per-pack source-geography declaration** and ≥ 1 region-appropriate source so the zone genuinely
+  counts as "covered"; WCAG 2.2 AA pass with manual AT audit.
 
 - **M2 — Expert-review & non-partisan gating hardened.**
   Goal: make the high-risk gates real and repeatable.
   Exit criteria: documented expert-sign-off process + credential bar per sub-domain operational
   (≥ 1 real expert sign-off on file beyond M0); maladaptation/equity/non-partisan screens enforced
-  in CI (a playbook cannot merge without all three recorded); "not advice" + when-to-call-a-pro
-  framing present on every playbook; corpus expanded to ≥ 6 reviewed playbooks.
+  in CI (a playbook cannot merge without all three recorded — the equity screen testing
+  equity-maladaptation); "not advice" + when-to-call-a-pro framing **and** the distinct
+  active-emergency banner present on every playbook; plain-language + edition/archived-snapshot gates
+  enforced on every playbook; corpus expanded to ≥ 6 reviewed playbooks.
 
 - **M3 — i18n & regional/hazard expansion.**
   Goal: cover more hazards × zones and at least one non-English locale.
   Exit criteria: i18n framework with build-time completeness check; ≥ 1 non-English locale complete
-  for UI + ≥ 1 playbook (accuracy-reviewed); ≥ 3 hazards each covered for ≥ 2 climate zones; safe
-  locale fallback verified.
+  for UI + ≥ 1 playbook (accuracy-reviewed); ≥ 3 hazards each covered for ≥ 2 climate zones, where
+  each zone is "covered" only once a **region-appropriate source** (not a zone-matched US/EU source) is
+  cited; safe locale fallback verified.
 
 - **M4 — Partner adoption, deployment & sustainability.**
   Goal: secure a partner, deploy, and meet the full Definition of Shipped.
@@ -512,6 +680,31 @@ concerns: (1) supply-chain risk in build dependencies, (2) third-party script/tr
   keep the corpus forkable, ingestible, and cheap to run — improving long-term survivability and
   letting partners self-host.
 
+## Adjacent opportunities
+
+The plan already differentiates from **proper-prepper** (offline-first PWA) by going
+content-first/static. The deeper, perpendicular bet is a **reusable "sourced-guidance engine"**
+factored out of this project: the triple-screen + provenance/`reusePermitted` log + citation/license
++ edition/snapshot + plain-language CI checks + faceted static site + JSON export + i18n are **not
+climate-specific**. Extracting them as a shared library/template lets sibling Track-7 deeds inherit
+the rigor for free, with **climate-adaptation-guides as the reference implementation**:
+
+- **first-aid-open** — same expert-sign-off + scope-line + "when to call a professional" pattern; the
+  medical sub-domain is the highest-stakes reuse and validates the escalation gate.
+- **water-quality-explainers** — shares the drought-water playbooks' source base (EPA/WHO) and the
+  water/environmental-health credential bar; near-direct content overlap on the drought lane.
+- **proper-prepper** — adaptation *planning* playbooks feed prepper *response* checklists; cross-link
+  "prepare ahead (here)" ↔ "act during the event (there)"; shared hazard taxonomy.
+- **open-gardening-guides** — drought-tolerant/heat-resilient landscaping shares content and the
+  maladaptation lens (e.g. xeriscaping that depletes aquifers).
+- **community-resource-maps** — the natural *delivery surface*: a cooling-centre/flood-shelter playbook
+  links to a local-resource map; maps consume our JSON export, we consume their geography.
+
+Lower-cost adjacencies on the **same engine, new corpus**: wildfire-smoke for schools/clinics,
+coastal-storm for small ports, extreme-cold, and air-quality content packs; and a tiny standalone
+**shared zone-taxonomy + provenance-vocabulary package** (ADR #6) other Elyos environment projects
+cite, avoiding divergent region tagging.
+
 ## Open questions
 
 1. **Partner org:** Who is the named partner community/organization? The portfolio implies a
@@ -526,9 +719,24 @@ concerns: (1) supply-chain risk in build dependencies, (2) third-party script/tr
 6. **NC/SA source handling:** Confirm the link-don't-embed stance for WHO (CC BY-NC-SA) and similar
    is sufficient to keep our CC-BY-4.0 outputs clean.
 7. **Zone taxonomy:** Köppen-Geiger vs. IPCC AR6 reference regions vs. both — and the openly-licensed
-   source for it (ADR #6).
+   source for it (ADR #6). Can that taxonomy actually carry adaptation applicability, or do we need a
+   coarse governance/infrastructure overlay (the `contextCaveats` field) to make it sound?
 8. **Site generator, hosting, and print approach:** final ADR decisions (M0).
 9. **Legal review:** is a one-time legal check of the paraphrase/citation/figure stance warranted?
+10. **Source-geography balance:** how do we avoid shipping US/EU-shaped "global" playbooks when the
+    equity beneficiaries are disproportionately Global-South — is a region-appropriate-source rule
+    enough, or do we need Global-South co-authors per zone?
+11. **Plain-language measurement:** which readability metric/target is defensible across languages,
+    given reading-grade scores are English-biased (ADR #7)?
+12. **Currency vs. no-backend:** what is the lightest mechanism to detect a *superseded* source —
+    archived snapshots + content-hash CI, or accept a manual cadence?
+13. **Managed-retreat / distributive actions:** where exactly is the line between describing a
+    politically charged adaptation option factually and being perceived as advocating it?
+14. **Real-time misuse:** users *will* open the cooling-centre playbook mid-heatwave; beyond the
+    active-emergency banner, should high-urgency playbooks carry a distinct "during the event" vs
+    "before the event" split?
+15. **Partner-first vs. generic-good sequencing:** does authoring a generic corpus before a partner
+    risk building the wrong (US-default) thing, contradicting "region-driven by partner"?
 
 ## References
 
@@ -641,3 +849,53 @@ reuse stance. See *Open questions*.
 **Sign-off:** Plan is internally consistent, guardrail-compliant, and ready for maintainer review.
 A second, independent reviewer (and a credentialed domain expert) should review before M0 work
 begins, per the no-self-approval rule.
+
+## Changelog — v0.2 (analysis merged)
+
+This version merges the findings of **COMPETITIVE-ANALYSIS.md** (the source of truth) into the plan.
+All changes are additive/surgical; no guardrail was weakened and no facts or projections were invented.
+
+**Correctness fixes applied:**
+1. **Currency edition-pinning.** Added `sourceEdition`/assessment-cycle (AR6 vs AR7, NCA5 vs NCA6) to
+   the `Citation` record so staleness is machine-checkable, not just `lastReviewed`-aged.
+2. **Archived snapshots + content-hash.** Added `archivedSnapshotUrl` (Wayback/Perma.cc) + `contentHash`
+   per source so *silent* upstream edits to a live URL are detectable; a CI presence check enforces it.
+3. **Per-claim citation anchoring.** Added a required `claims[]` array mapping every quantitative/threshold
+   claim to a specific source, plus a reviewer attestation — moving beyond a playbook-level `sources[]` bag.
+4. **Region/jurisdiction gap.** Added a required `contextCaveats` (jurisdiction + assumptions +
+   transferability) field distinct from `appliesTo`, made `appliesTo` explicitly climate-scope-only, and
+   added a **region-appropriate-source rule** (+ per-pack source-geography declaration) before a zone
+   counts as "covered" — countering US/EU/Global-North source bias.
+5. **Plain-language CI gate.** Added ADR #7 (readability metric/target), a CI readability gate, a goal,
+   a success-metric row, and a quality-gate clause — "plain-language" is now enforced, not aspirational.
+6. **Active-emergency disclaimer.** Added a required `activeEmergencyNote` element and a distinct visible
+   banner ("follow local emergency management in an active event — preparation, not real-time instruction"),
+   separate from the professional-advice line.
+7. **Equity-maladaptation overlap.** The equity screen now explicitly tests for equity-maladaptation
+   (cooling centres unreachable without transport; green gentrification), per IPCC's single continuum.
+8. **Managed-retreat / distributive actions.** Added explicit guidance that relocation/buyout/zoning are
+   described factually (options + who decides + who bears cost) and never advocated.
+9. **Aspirational reach metric.** The "≥ 2,000 reached" headline is now labelled best-effort/unverifiable
+   (telemetry-free self-report), a directional goal not a hard gate.
+10. **Deprecation/staleness UX.** Added `supersededBy` + a visible "last reviewed / may be stale" badge so
+    currency is communicated to users, not only tracked in the log.
+
+**Strategy integrated:**
+- New **"Competitive landscape & differentiation"** section (US Climate Resilience Toolkit/NOAA,
+  Georgetown Adaptation Clearinghouse, C40 Knowledge Hub, IPCC, Red Cross Climate Centre, Ready.gov,
+  UNDRR/Climate-ADAPT/ND-GAIN) with the playbook unit as the single strongest differentiator.
+- **Claude API leverage folded into architecture** as a human-gated drafting aid (distillation;
+  region re-draft with `[NEEDS REGION-SPECIFIC SOURCE]` flags; maladaptation/equity pre-screen that
+  proposes for human sign-off) with hard limits: no fabricated projections, uncertainty flagged,
+  region/accuracy human-verified, non-partisan + scope-line human-enforced, no self-approval.
+- **Ten optimizations folded into the Roadmap** (M0–M3 exit criteria) including the early authoring
+  stub/contribution-template + CLI.
+- New **"Adjacent opportunities"** section (reusable sourced-guidance engine shared with first-aid-open,
+  water-quality-explainers, proper-prepper, open-gardening-guides, community-resource-maps).
+- **Open questions merged** (source-geography balance, plain-language measurement, currency vs.
+  no-backend, managed-retreat line, real-time misuse, partner-first sequencing).
+
+**Preserved unchanged:** all existing guardrails (sourced to IPCC/NOAA/authoritative bodies;
+non-partisan/factual; region-specific; not-a-substitute-for-local-authority; paraphrase-and-cite
+currency; zero PII/telemetry; no self-approval; expert sign-off), the 17-section structure, the
+vision, and Appendix A's record of the original 25 improvements. v0.1.0 → v0.2.0.

@@ -1,6 +1,6 @@
 # TASKS — climate-adaptation-guides (open community climate-resilience playbooks)
 
-> Status: Draft · Version: 0.1.0 · Last updated: 2026-06-28 · Owner: TBD (maintainer) · Lane: donated
+> Status: Draft · Version: 0.2.0 · Last updated: 2026-06-29 · Owner: TBD (maintainer) · Lane: donated
 
 ## How these tasks map to Elyos
 
@@ -41,9 +41,10 @@ writes a **PR-tied, append-only review-log entry** (PR #, commit SHA, `contentVe
 approver + any expert, sources checked + license determinations, three screen results). This is the
 auditable record the Definition of Shipped checks against.
 
-**Sequencing rule (M0):** **ADR #1 (content format)** and **ADR #6 (zone taxonomy)** are decided in
-`arch-001` **before** the playbook schema (`data-002`) is finalized; until then the schema is
-provisional. `data-002` therefore depends on `arch-001`.
+**Sequencing rule (M0):** **ADR #1 (content format)**, **ADR #6 (zone taxonomy + jurisdiction
+overlay)**, and **ADR #7 (plain-language readability metric)** are decided in `arch-001` **before**
+the playbook schema (`data-002`) is finalized; until then the schema is provisional. `data-002`
+therefore depends on `arch-001`.
 
 ---
 
@@ -51,9 +52,9 @@ provisional. `data-002` therefore depends on `arch-001`.
 
 | ID | Title | Type | Size | Risk | Deliverable | Depends on | Reviewer |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| climate-adaptation-guides-arch-001 | ADRs: content format (decide first), site generator, export shape, hosting, print, **zone taxonomy** | design-spec | small | low | document | — | maintainer |
+| climate-adaptation-guides-arch-001 | ADRs: content format (decide first), site generator, export shape, hosting, print, **zone taxonomy + jurisdiction overlay**, **plain-language readability metric** | design-spec | small | low | document | — | maintainer |
 | climate-adaptation-guides-data-002 | Playbook content schema + provenance/review-log + three-screen format | data | small | low | dataset | arch-001 | maintainer, content |
-| climate-adaptation-guides-ci-003 | CI gates: lint, typecheck, unit, schema validation, citation/license check, link check, axe a11y, no-telemetry audit (CSP `connect-src 'none'` + runtime network-interception E2E) | code | medium | low | pr | data-002 | maintainer |
+| climate-adaptation-guides-ci-003 | CI gates: lint, typecheck, unit, schema validation, citation/license check, **source-edition + archived-snapshot presence check**, **plain-language readability gate**, link check, axe a11y, no-telemetry audit (CSP `connect-src 'none'` + runtime network-interception E2E) | code | medium | low | pr | data-002 | maintainer |
 | climate-adaptation-guides-site-004 | Static site skeleton + machine-readable JSON export + faceted (hazard × actor × zone) navigation | code | medium | low | pr | arch-001 | maintainer, a11y |
 | climate-adaptation-guides-content-005 | Sample playbook: "Run a community cooling centre in an extreme-heat event", source-cited + all three screens + heat-health expert sign-off | writing | small | high | document | data-002 | content+expert |
 
@@ -61,48 +62,65 @@ provisional. `data-002` therefore depends on `arch-001`.
 
 - **climate-adaptation-guides-arch-001 (ADRs):**
   - Records a decision for content format (#1) **first**, then site generator, export shape (with a
-    JSON Schema + stable-ID convention), hosting, print/offline output, and the **climate-zone
-    taxonomy (#6)** with its openly-licensed source recorded.
+    JSON Schema + stable-ID convention), hosting, print/offline output, the **climate-zone
+    taxonomy (#6)** with its openly-licensed source recorded **plus the `contextCaveats`/jurisdiction
+    overlay** that records the governance/infrastructure context a climate zone cannot encode, and a
+    **plain-language readability metric + target (#7)** and how it is checked in CI across languages.
   - Each ADR states the decision, options weighed (a11y, zero/minimal client runtime, i18n, license),
-    and consequences; the schema and content tasks are explicitly gated behind ADR #1 and #6.
+    and consequences; the schema and content tasks are explicitly gated behind ADR #1, #6, and #7.
 - **climate-adaptation-guides-data-002 (playbook schema):**
-  - Schema captures: `id`, localized `title`, `hazard`, `actor`, `appliesTo` (zone tags),
-    `scaleOptions`, the required sections (incl. `equityConsiderations`, `maladaptationWarnings`,
-    `whenToCallAProfessional`, `measuringSuccess`), `sources[]`
-    (org/title/url/retrievedDate/sourceLicense/**reusePermitted**), `reviewStatus`, `reviewedBy`
-    (author), `approvedBy` (distinct), optional `expertSignOff` (domain/credential/name/date),
-    `screens` (maladaptation/equity/nonPartisan results — all required), `reviewLogRef`,
-    `lastReviewed`, `lang`, `contentLicense`, `contentVersion`.
+  - Schema captures: `id`, localized `title`, `hazard`, `actor`, `appliesTo` (climate-zone tags,
+    advisory only), **`contextCaveats`** (jurisdiction + assumptions + transferability note — the
+    region/jurisdiction gap), `scaleOptions`, the required sections (incl. `equityConsiderations`,
+    `maladaptationWarnings`, `whenToCallAProfessional`, **`activeEmergencyNote`**, `measuringSuccess`),
+    **`claims[]`** (per-claim source anchoring for every quantitative/threshold claim), `sources[]`
+    as `Citation` (org/title/url/retrievedDate/**`sourceEdition`**/**`archivedSnapshotUrl`**/
+    **`contentHash`**/sourceLicense/**reusePermitted**), `reviewStatus`, `reviewedBy` (author),
+    `approvedBy` (distinct), optional `expertSignOff` (domain/credential/name/date), `screens`
+    (maladaptation/equity/nonPartisan results — all required, equity screen testing
+    equity-maladaptation), `reviewLogRef`, `lastReviewed`, **`supersededBy`** + **`staleFlag`** (visible
+    badge), `lang`, `contentLicense`, `contentVersion`.
   - Format follows the content-format ADR (arch-001), which lands first; schema is provisional until
     then.
   - Build-time validation rejects a playbook missing required citation/screen fields, missing
-    `whenToCallAProfessional`, where `approvedBy == reviewedBy`, or (when flagged high-stakes)
-    missing `expertSignOff`.
+    `whenToCallAProfessional` or `activeEmergencyNote`, missing `contextCaveats`, any source missing
+    `sourceEdition` or `archivedSnapshotUrl`, any quantitative claim not anchored in `claims[]`, where
+    `approvedBy == reviewedBy`, or (when flagged high-stakes) missing `expertSignOff`.
 - **climate-adaptation-guides-ci-003 (CI gates):**
   - CI fails on lint/type/unit errors, schema-validation failure, any **unrecorded or
-    unverified-license source** (citation/license check), any **dead link**, any critical axe
-    violation, and any unexpected outbound request.
+    unverified-license source** (citation/license check), any **source missing `sourceEdition` or an
+    archived snapshot**, any playbook **failing the plain-language readability target**, any **dead
+    link**, any critical axe violation, and any unexpected outbound request.
   - The no-telemetry/no-PII check is defense in depth: static audit **plus** a runtime
     network-interception E2E that fails on any egress; CSP `connect-src 'none'` asserted. A static
     grep alone does not pass.
 - **climate-adaptation-guides-content-005 (cooling-centre sample, high risk):**
   - Every claim is traceable to a cited authoritative source (US Climate Resilience Toolkit / CDC /
-    NCA / WHO heat-health, etc.) with retrieval date, license, and `reusePermitted` recorded; no
-    verbatim copying of restricted text; no reproduced figures/logos.
+    NCA / WHO heat-health, etc.) with retrieval date, **`sourceEdition`** (e.g. "NCA5"), **archived
+    snapshot URL**, license, and `reusePermitted` recorded; every quantitative/threshold claim
+    (e.g. a heat-index trigger) anchored in `claims[]`; no verbatim copying of restricted text; no
+    reproduced figures/logos.
+  - `contextCaveats` records the jurisdiction/governance assumptions and a transferability note (the
+    sample is not silently generalized to a zone-matched but institutionally different region).
   - All three screens completed and recorded: **maladaptation** (e.g. avoids AC-only lock-in /
-    grid-strain framing; addresses access for those without transport), **equity** (centres elderly,
-    disabled, unhoused, low-income, isolated residents), **non-partisan** (action-first, no
-    blame/advocacy).
+    grid-strain framing), **equity** including **equity-maladaptation** (centres elderly, disabled,
+    unhoused, low-income, isolated residents; addresses cooling-centre access for those without
+    transport), **non-partisan** (action-first, no blame/advocacy).
   - `whenToCallAProfessional` present (heat-illness symptoms → emergency medical services / clinician;
-    not treatment instructions).
+    not treatment instructions) **and** a distinct `activeEmergencyNote` banner ("in an active heat
+    emergency follow local emergency management / official alerts — this is preparation, not real-time
+    instruction"); meets the plain-language readability target.
   - **Heat-health expert sign-off** recorded (qualified public-health/medical professional), by an
     approver distinct from the author; PR-tied review-log entry written.
 
-**Definition of Done (M0):** ADRs recorded (content format + zone taxonomy first); playbook schema +
-provenance/review-log + three-screen format defined and CI-validated; CI enforces
-lint/type/unit/schema/citation+license/link/a11y/no-telemetry gates; static site skeleton renders a
-playbook from the schema and produces a valid JSON export; one source-cited, fully-screened,
-expert-signed-off sample playbook ships.
+**Definition of Done (M0):** ADRs recorded (content format + zone taxonomy/jurisdiction overlay +
+plain-language metric first); playbook schema (incl. `contextCaveats`, `claims[]`, `activeEmergencyNote`,
+edition-pinned + archived-snapshot `Citation`, `supersededBy`/stale badge) + provenance/review-log +
+three-screen format defined and CI-validated; CI enforces
+lint/type/unit/schema/citation+license/source-edition+snapshot/plain-language/link/a11y/no-telemetry
+gates; static site skeleton renders a playbook from the schema (with active-emergency banner + stale
+badge) and produces a valid JSON export; one source-cited, fully-screened, expert-signed-off sample
+playbook ships.
 
 ---
 
@@ -110,7 +128,7 @@ expert-signed-off sample playbook ships.
 
 | ID | Title | Type | Size | Risk | Deliverable | Depends on | Reviewer |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| climate-adaptation-guides-tool-006 | Authoring + validation tooling (local validate, scaffold new playbook, review-log writer) | code | medium | low | pr | data-002, ci-003 | maintainer |
+| climate-adaptation-guides-tool-006 | Authoring + validation tooling: **playbook stub / contribution template + authoring CLI** (local validate, scaffold new playbook, review-log writer) so partners/translators fork-and-fill | code | medium | low | pr | data-002, ci-003 | maintainer |
 | climate-adaptation-guides-site-007 | Print/offline-friendly per-playbook output + faceted browse/search polish | code | medium | low | pr | site-004 | maintainer, a11y |
 | climate-adaptation-guides-content-008 | Playbook pack: urban-flooding for one climate zone (neighbourhood + local-gov actors) | writing | medium | high | document | content-005 | content+expert |
 | climate-adaptation-guides-content-009 | Playbook pack: drought-water resilience for the same zone (community-org + household) | writing | medium | medium | document | content-005 | content |
@@ -119,8 +137,10 @@ expert-signed-off sample playbook ships.
 **Acceptance criteria — key tasks**
 
 - **climate-adaptation-guides-tool-006 (authoring tooling):**
-  - A contributor can scaffold a new playbook conforming to the schema, validate it locally
-    (same checks as CI), and generate a correctly-formatted PR-tied review-log entry.
+  - A **stub/contribution template + authoring CLI** lets a contributor scaffold a new playbook
+    conforming to the schema (incl. `contextCaveats`, `claims[]`, `activeEmergencyNote`,
+    edition-pinned citations), validate it locally (same checks as CI), and generate a
+    correctly-formatted PR-tied review-log entry — shipped early to operationalize fork-and-fill.
   - Tooling refuses to mark a playbook `approved` without the three screens and (if flagged)
     expert sign-off recorded.
 - **climate-adaptation-guides-content-008 (urban-flooding pack, high risk):**
@@ -129,7 +149,10 @@ expert-signed-off sample playbook ships.
     screens recorded.
   - Any structural/coastal-works content carries **licensed civil/coastal-engineer sign-off** or is
     cut to planning-only with `whenToCallAProfessional` pointing to a licensed engineer.
-  - Zone applicability (`appliesTo`) set from the ADR-#6 taxonomy.
+  - Zone applicability (`appliesTo`) set from the ADR-#6 taxonomy; `contextCaveats` records the
+    jurisdiction/infrastructure assumptions; the pack carries a **source-geography declaration** and
+    the zone counts as "covered" only once **≥ 1 region-appropriate source** (not just a zone-matched
+    US/EU source) is cited.
 - **climate-adaptation-guides-a11y-010 (AA hardening):**
   - Automated axe/pa11y pass with 0 critical issues across all pages.
   - Documented manual audit across the support matrix (NVDA+Firefox/Win, JAWS+Chrome/Win,
@@ -150,7 +173,7 @@ WCAG 2.2 AA pass (automated + manual).
 | climate-adaptation-guides-gov-011 | Expert-sign-off process + credential bar per sub-domain (recruit + document) | research | medium | medium | document | content-005 | maintainer, content |
 | climate-adaptation-guides-ci-012 | Enforce maladaptation/equity/non-partisan screens + expert-sign-off presence in CI | code | small | medium | pr | data-002, ci-003 | maintainer, content |
 | climate-adaptation-guides-content-013 | Add ≥ 3 more reviewed playbooks (wildfire-smoke for school/clinic; heat for household) to reach ≥ 6 | writing | large | high | document | content-005, ci-012 | content+expert |
-| climate-adaptation-guides-content-014 | "Not advice" + when-to-call-a-pro framing pass across all existing playbooks | writing | small | medium | document | content-013 | content |
+| climate-adaptation-guides-content-014 | "Not advice" + when-to-call-a-pro + distinct active-emergency banner + plain-language pass across all existing playbooks | writing | small | medium | document | content-013 | content |
 
 **Acceptance criteria — key tasks**
 
@@ -160,8 +183,9 @@ WCAG 2.2 AA pass (automated + manual).
   - At least one real credentialed expert is engaged and has signed off ≥ 1 playbook beyond the M0
     sample.
 - **climate-adaptation-guides-ci-012 (screen enforcement):**
-  - A playbook **cannot merge** unless `screens.maladaptation`, `screens.equity`, and
-    `screens.nonPartisan` are present with recorded outcomes.
+  - A playbook **cannot merge** unless `screens.maladaptation`, `screens.equity` (testing
+    equity-maladaptation), and `screens.nonPartisan` are present with recorded outcomes, and unless
+    the distinct `activeEmergencyNote` and the plain-language readability target are met.
   - A playbook flagged high-stakes **cannot merge** without a recorded `expertSignOff` (named
     credential); `approvedBy != reviewedBy` is enforced.
 - **climate-adaptation-guides-content-013 (corpus to ≥ 6, high risk):**
@@ -189,7 +213,9 @@ when-to-call-a-pro framing on every playbook; ≥ 6 reviewed playbooks in the co
     build-time completeness check in CI; framework works without a client runtime where possible.
 - **climate-adaptation-guides-content-016 (multi-zone coverage, high risk):**
   - Coverage matrix shows ≥ 3 hazards each covered for ≥ 2 distinct climate zones; each playbook's
-    `appliesTo` is zone-correct; escalated playbooks carry expert sign-off.
+    `appliesTo` is zone-correct and `contextCaveats` records jurisdiction assumptions; **a zone counts
+    as "covered" only once a region-appropriate source is cited** (per-pack source-geography
+    declaration), countering US/EU source bias; escalated playbooks carry expert sign-off.
 - **climate-adaptation-guides-l10n-017 (first locale):**
   - Translation is **accuracy-reviewed for meaning** (not just fluency) against the source playbook;
     derivative-content license/attribution respected; `contentLicense` = CC-BY-4.0; UI completeness
@@ -265,7 +291,7 @@ task, so `fundedBudgetUsd` is correctly omitted.
 ```json
 {
   "id": "climate-adaptation-guides-arch-001",
-  "title": "ADRs: content format (decide first), site generator, export shape, hosting, print, zone taxonomy",
+  "title": "ADRs: content format (decide first), site generator, export shape, hosting, print, zone taxonomy + jurisdiction overlay, plain-language readability metric",
   "project": "climate-adaptation-guides",
   "type": "design-spec",
   "lane": "donated",
@@ -277,12 +303,13 @@ task, so `fundedBudgetUsd` is correctly omitted.
   "tokenEstimate": "small",
   "status": "open",
   "context": "climate-adaptation-guides is an open commons of practical, region-specific, evidence-based climate-resilience playbooks distilled from authoritative sources, reviewed for accuracy, screened for maladaptation and equity, and published under an open license. The playbook schema and authoring pipeline depend on two foundational decisions, so they are settled first: the content format and the climate-zone/region taxonomy used to make playbooks findable by situation.",
-  "objective": "Record the foundational architecture decisions as ADRs: (1) content format FIRST (e.g. Markdown/MDX with typed frontmatter vs. structured JSON) including how citations/review/screen status are enforced in CI; (2) static site generator; (3) machine-readable export shape with a JSON Schema and stable-ID convention; (4) hosting target + content-versioning; (5) print/offline output approach; and (6) the openly-licensed climate-zone taxonomy (Koppen-Geiger and/or IPCC AR6 reference regions) for the appliesTo field.",
+  "objective": "Record the foundational architecture decisions as ADRs: (1) content format FIRST (e.g. Markdown/MDX with typed frontmatter vs. structured JSON) including how citations/review/screen status are enforced in CI; (2) static site generator; (3) machine-readable export shape with a JSON Schema and stable-ID convention; (4) hosting target + content-versioning; (5) print/offline output approach; (6) the openly-licensed climate-zone taxonomy (Koppen-Geiger and/or IPCC AR6 reference regions) for the appliesTo field PLUS the contextCaveats/jurisdiction overlay that records governance/infrastructure context a climate zone cannot encode; and (7) the plain-language readability metric + target and how it is checked in CI across languages.",
   "acceptanceCriteria": [
     "ADR for content format (#1) is recorded FIRST and explicitly gates the playbook schema and content authoring",
-    "ADR for the climate-zone taxonomy (#6) names an openly-licensed source and records its license/provenance",
+    "ADR for the climate-zone taxonomy (#6) names an openly-licensed source, records its license/provenance, and defines the contextCaveats/jurisdiction overlay",
+    "ADR for the plain-language readability metric + target (#7) is recorded and defines the CI readability gate (incl. cross-language handling)",
     "ADRs for site generator, machine-readable export shape (with JSON Schema + stable IDs), hosting + content-versioning, and print/offline output are recorded, each stating decision, options weighed (a11y, minimal client runtime, i18n, license), and consequences",
-    "Each ADR is committed in-repo and is consistent with PLAN.md decision-ordering (schema and content tasks depend on ADR #1 and #6)",
+    "Each ADR is committed in-repo and is consistent with PLAN.md decision-ordering (schema and content tasks depend on ADR #1, #6, and #7)",
     "No secrets, tokens, or API keys appear in any ADR or committed file"
   ],
   "resources": [
