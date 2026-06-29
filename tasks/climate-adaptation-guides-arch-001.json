@@ -1,0 +1,33 @@
+{
+  "id": "climate-adaptation-guides-arch-001",
+  "title": "ADRs: content format (decide first), site generator, export shape, hosting, print, zone taxonomy",
+  "project": "climate-adaptation-guides",
+  "type": "design-spec",
+  "lane": "donated",
+  "priority": "high",
+  "domain": ["climate-adaptation", "environment", "civic", "software"],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "small",
+  "status": "open",
+  "context": "climate-adaptation-guides is an open commons of practical, region-specific, evidence-based climate-resilience playbooks distilled from authoritative sources, reviewed for accuracy, screened for maladaptation and equity, and published under an open license. The playbook schema and authoring pipeline depend on two foundational decisions, so they are settled first: the content format and the climate-zone/region taxonomy used to make playbooks findable by situation.",
+  "objective": "Record the foundational architecture decisions as ADRs: (1) content format FIRST (e.g. Markdown/MDX with typed frontmatter vs. structured JSON) including how citations/review/screen status are enforced in CI; (2) static site generator; (3) machine-readable export shape with a JSON Schema and stable-ID convention; (4) hosting target + content-versioning; (5) print/offline output approach; and (6) the openly-licensed climate-zone taxonomy (Koppen-Geiger and/or IPCC AR6 reference regions) for the appliesTo field.",
+  "acceptanceCriteria": [
+    "ADR for content format (#1) is recorded FIRST and explicitly gates the playbook schema and content authoring",
+    "ADR for the climate-zone taxonomy (#6) names an openly-licensed source and records its license/provenance",
+    "ADRs for site generator, machine-readable export shape (with JSON Schema + stable IDs), hosting + content-versioning, and print/offline output are recorded, each stating decision, options weighed (a11y, minimal client runtime, i18n, license), and consequences",
+    "Each ADR is committed in-repo and is consistent with PLAN.md decision-ordering (schema and content tasks depend on ADR #1 and #6)",
+    "No secrets, tokens, or API keys appear in any ADR or committed file"
+  ],
+  "resources": [
+    "C:\\code\\elyos\\planning\\projects\\climate-adaptation-guides\\PLAN.md",
+    "C:\\code\\elyos\\docs\\good-deed-definition.md",
+    "C:\\code\\elyos\\packages\\schema\\src\\schemas.ts",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "A pull request adding the foundational ADRs (content format first, site generator, export shape, hosting, print/offline, and climate-zone taxonomy) that gate the playbook schema and authoring pipeline.",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}
