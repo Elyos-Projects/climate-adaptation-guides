@@ -1,0 +1,35 @@
+{
+  "id": "climate-adaptation-guides-ops-028",
+  "title": "Annual re-validation pass against updated assessments/guidance",
+  "project": "climate-adaptation-guides",
+  "type": "maintenance",
+  "lane": "donated",
+  "priority": "low",
+  "domain": [
+    "climate-adaptation",
+    "governance",
+    "civic"
+  ],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "Climate guidance changes as new assessments (e.g. NCA/IPCC cycles) land, so the corpus needs a recurring annual re-validation pass to catch stale or superseded content. This keeps the playbooks accurate and trustworthy over time. It is a recurring maintenance/governance process.",
+  "objective": "Define and run an annual re-validation pass that re-checks every playbook against the latest authoritative assessments/guidance.",
+  "acceptanceCriteria": [
+    "A documented annual process re-checks each playbook's sources against the latest authoritative assessments/guidance and flags stale or superseded content via lastReviewed",
+    "Re-validated playbooks record an updated review-log entry (reviewer/approver distinct, sources re-checked, license re-confirmed)",
+    "High-stakes playbooks re-confirm their expert sign-off where guidance has materially changed",
+    "No secrets, tokens, or API keys appear in committed files"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/docs/governance/annual-revalidation.md",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

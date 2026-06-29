@@ -1,0 +1,36 @@
+{
+  "id": "climate-adaptation-guides-data-027",
+  "title": "\"Maladaptation traps\" reference dataset (cross-playbook, cited)",
+  "project": "climate-adaptation-guides",
+  "type": "data",
+  "lane": "donated",
+  "priority": "low",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "data",
+    "civic"
+  ],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "dataset",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "A reusable, openly-licensed reference dataset of common maladaptation traps (e.g. risk-shifting, lock-in) cited across playbooks, so the maladaptation screen is grounded in a shared, auditable source. Every entry must cite an authoritative source with verified reuse permission and provenance recorded.",
+  "objective": "Build a cited, cross-playbook 'maladaptation traps' reference dataset published as a reusable open dataset.",
+  "acceptanceCriteria": [
+    "Each maladaptation-trap entry cites an authoritative source (org/title/url/retrievedDate/sourceLicense/reusePermitted) with provenance recorded",
+    "Dataset is reusable and openly licensed (CC-BY-4.0) and validates against a documented schema",
+    "Entries are cross-referenced to the playbooks' maladaptation screens; no restricted text copied verbatim",
+    "No secrets, tokens, or API keys appear in committed files"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/data/maladaptation-traps.json plus dataset docs",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "climate-adaptation-guides-a11y-010",
+  "title": "WCAG 2.2 AA hardening + manual assistive-tech audit",
+  "project": "climate-adaptation-guides",
+  "type": "code",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "civic",
+    "software"
+  ],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "The guidance must be usable by people with disabilities, including in a crisis, so the site is hardened to WCAG 2.2 AA and audited with real assistive technology. This builds on the polished site (site-007) and is signed off by the qualified accessibility reviewer.",
+  "objective": "Harden the site to WCAG 2.2 AA and complete a documented manual assistive-technology audit across the support matrix.",
+  "acceptanceCriteria": [
+    "Automated axe/pa11y pass with 0 critical issues across all pages",
+    "Documented manual audit across the support matrix (NVDA+Firefox/Win, JAWS+Chrome/Win, VoiceOver+Safari/macOS-iOS, TalkBack+Chrome/Android, plus keyboard-only per desktop browser), signed off by the qualified accessibility reviewer",
+    "Audit cadence defined (before milestone exit / release)",
+    "No secrets, tokens, or API keys appear in committed files"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "A pull request with WCAG 2.2 AA fixes plus the documented manual assistive-tech audit.",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}

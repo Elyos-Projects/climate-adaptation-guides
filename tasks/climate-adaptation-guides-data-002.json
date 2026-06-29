@@ -1,0 +1,37 @@
+{
+  "id": "climate-adaptation-guides-data-002",
+  "title": "Playbook content schema + provenance/review-log + three-screen format",
+  "project": "climate-adaptation-guides",
+  "type": "data",
+  "lane": "donated",
+  "priority": "high",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "civic",
+    "software"
+  ],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "dataset",
+  "tokenEstimate": "small",
+  "status": "open",
+  "context": "climate-adaptation-guides is an open commons of practical, source-cited, equity-screened climate-resilience playbooks. The machine-readable playbook schema is the backbone every downstream task (site, CI, authoring tooling, i18n) builds on, so it captures provenance, the mandatory review-log, and the three required screens. It is provisional until the content-format ADR (#1) and zone-taxonomy ADR (#6) in arch-001 land, so this task depends on arch-001.",
+  "objective": "Define the playbook content schema (JSON Schema) plus the provenance, append-only review-log, and three-screen (maladaptation/equity/non-partisan) record format that CI validates against.",
+  "acceptanceCriteria": [
+    "Schema captures id, localized title, hazard, actor, appliesTo (zone tags), scaleOptions, and the required sections including equityConsiderations, maladaptationWarnings, whenToCallAProfessional, and measuringSuccess",
+    "Schema captures sources[] (org/title/url/retrievedDate/sourceLicense/reusePermitted), reviewStatus, reviewedBy (author), approvedBy (distinct), optional expertSignOff (domain/credential/name/date), screens (maladaptation/equity/nonPartisan all required), reviewLogRef, lastReviewed, lang, contentLicense, contentVersion",
+    "Format follows the content-format ADR (arch-001), which lands first; the schema is explicitly marked provisional until then",
+    "Build-time validation rejects a playbook missing required citation/screen fields, missing whenToCallAProfessional, where approvedBy == reviewedBy, or (when flagged high-stakes) missing expertSignOff",
+    "No secrets, tokens, or API keys appear in any committed file"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/schema/playbook.schema.json plus provenance/review-log/three-screen format docs",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

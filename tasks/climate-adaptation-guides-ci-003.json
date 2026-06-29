@@ -1,0 +1,36 @@
+{
+  "id": "climate-adaptation-guides-ci-003",
+  "title": "CI gates: lint, typecheck, unit, schema validation, citation/license check, link check, axe a11y, no-telemetry audit",
+  "project": "climate-adaptation-guides",
+  "type": "code",
+  "lane": "donated",
+  "priority": "high",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "civic",
+    "software"
+  ],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "climate-adaptation-guides ships safety-relevant public guidance, so CI is the auditable gate that keeps unverified, unlicensed, inaccessible, or privacy-leaking content from merging. This task wires the full gate set, including a defense-in-depth no-telemetry check. It depends on the playbook schema (data-002).",
+  "objective": "Implement CI gates covering lint, typecheck, unit tests, schema validation, citation/license verification, link checking, axe accessibility, and a no-telemetry/no-PII audit.",
+  "acceptanceCriteria": [
+    "CI fails on lint/type/unit errors, schema-validation failure, any unrecorded or unverified-license source (citation/license check), any dead link, any critical axe violation, and any unexpected outbound request",
+    "The no-telemetry/no-PII check is defense in depth: a static audit plus a runtime network-interception E2E that fails on any egress; CSP connect-src 'none' is asserted; a static grep alone does not pass",
+    "Gates run in CI on every PR and block merge on failure",
+    "No secrets, tokens, or API keys appear in CI config, logs, or committed files"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "A pull request adding the CI workflow and gate scripts (lint, typecheck, unit, schema, citation/license, link, axe a11y, no-telemetry).",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}

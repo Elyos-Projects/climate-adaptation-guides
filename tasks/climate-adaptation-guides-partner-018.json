@@ -1,0 +1,35 @@
+{
+  "id": "climate-adaptation-guides-partner-018",
+  "title": "Secure named partner (community/local-gov/adaptation org): need, hazards, regions, actors, languages, endorsement",
+  "project": "climate-adaptation-guides",
+  "type": "research",
+  "lane": "donated",
+  "priority": "high",
+  "domain": [
+    "climate-adaptation",
+    "partnerships",
+    "civic",
+    "public-safety"
+  ],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "Real-world impact depends on a named partner who confirms the need and prioritizes hazards, regions, actors, and languages, so this task secures and documents that endorsement. It is the gate that flips verifiedNeed to true across the project. Until then verifiedNeed stays false and requestor stays TBD (honest default).",
+  "objective": "Secure and document a named community/local-gov/adaptation-org partner confirming the need in writing and identifying priority hazards, regions, actors, and languages.",
+  "acceptanceCriteria": [
+    "A named community/local-gov/adaptation org confirms the need in writing (letter of support or MOU) and identifies priority hazards, regions, actors, and languages",
+    "On success, verifiedNeed flips to true and requestor is set to the named org across tasks",
+    "No private partner contact details, secrets, or tokens are committed to the repo"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/docs/partnerships/partner-brief.md",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

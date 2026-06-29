@@ -1,0 +1,36 @@
+{
+  "id": "climate-adaptation-guides-content-019",
+  "title": "Expand to >= 12 reviewed playbooks (partner-prioritized once secured)",
+  "project": "climate-adaptation-guides",
+  "type": "writing",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "public-safety",
+    "civic"
+  ],
+  "riskTier": "high",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "large",
+  "status": "open",
+  "context": "This expands the corpus to at least twelve reviewed playbooks, prioritized by the named partner once secured. It is high-stakes content, so escalated playbooks carry expert sign-off and follow the full screen/review process. The specific hazard/region priorities are partner-driven and not yet enumerated, so concrete items expand on partner confirmation; it depends on content-016.",
+  "objective": "Grow the corpus to >= 12 reviewed, screened playbooks, prioritized by the named partner once secured.",
+  "acceptanceCriteria": [
+    "Corpus reaches >= 12 reviewed playbooks total, each source-cited (retrieval date, license, reusePermitted) with all three screens recorded",
+    "Each escalated/high-stakes playbook carries a recorded expert sign-off; approver distinct from author; PR-tied review-log entry per playbook",
+    "Once a partner is secured, the added playbooks reflect partner-prioritized hazards/regions/actors; until then selection follows the coverage matrix",
+    "No refused high-stakes determinations (medical/legal/eligibility) - such content is replaced with a referral"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/content/playbooks/ (expand corpus to >= 12 reviewed playbooks)",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "climate-adaptation-guides-content-022",
+  "title": "Coastal / sea-level-rise playbook pack",
+  "project": "climate-adaptation-guides",
+  "type": "writing",
+  "lane": "donated",
+  "priority": "low",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "public-safety",
+    "civic"
+  ],
+  "riskTier": "high",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "large",
+  "status": "open",
+  "context": "A coastal and sea-level-rise playbook pack for affected communities. This is high-stakes: coastal/structural works can shift risk and require licensed coastal-engineer sign-off, so escalated content is gated behind that sign-off or cut to planning-only with a referral. The author may not approve their own work.",
+  "objective": "Write the coastal / sea-level-rise playbook pack, source-cited and fully screened, with coastal-engineer sign-off where structural content is involved.",
+  "acceptanceCriteria": [
+    "Source-cited to authoritative guidance with retrieval date, license, and reusePermitted recorded; all three screens recorded (maladaptation explicitly addresses risk-shifting/lock-in)",
+    "Any structural/coastal-works content carries licensed coastal-engineer sign-off, or is cut to planning-only with whenToCallAProfessional pointing to a licensed engineer",
+    "appliesTo set from the ADR-#6 taxonomy; approver distinct from author; PR-tied review-log entry written"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/content/playbooks/coastal-sea-level-rise/ (playbook pack)",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "climate-adaptation-guides-design-025",
+  "title": "License-clean pictogram/icon set for playbooks (multilingual, low-literacy)",
+  "project": "climate-adaptation-guides",
+  "type": "design-spec",
+  "lane": "donated",
+  "priority": "low",
+  "domain": [
+    "climate-adaptation",
+    "design",
+    "accessibility",
+    "civic"
+  ],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "A license-clean pictogram/icon set helps low-literacy and multilingual users understand guidance at a glance. Every asset must be openly licensed with provenance recorded - no copyrighted or restricted icons. This is design-spec + asset work reviewed for license cleanliness and accessibility.",
+  "objective": "Specify and assemble an openly-licensed, multilingual, low-literacy-friendly pictogram/icon set for the playbooks.",
+  "acceptanceCriteria": [
+    "All assets are openly licensed (license + source/provenance recorded per asset); no copyrighted or restricted icons reused",
+    "Icon set is multilingual/low-literacy-friendly and accessibility-reviewed (sufficient contrast, meaningful alt text)",
+    "A spec documents usage, naming, and license terms; outputLicense recorded as the open license of the set"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/assets/pictograms/ plus a pictogram spec doc",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

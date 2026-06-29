@@ -324,3 +324,39 @@ task, so `fundedBudgetUsd` is correctly omitted.
   "outputLicense": "MIT"
 }
 ```
+
+---
+
+## Generated task index
+
+Every backlog row above now has a machine-readable, schema-valid `tasks/<id>.json` (validated
+against the Elyos taskSchema). All tasks are `lane: donated`, `status: open`, `verifiedNeed: false`,
+`requestor: "TBD"` (honest defaults: no partner secured yet). `outputLicense` is `MIT` for
+code/`pr` deliverables and `CC-BY-4.0` for content/dataset/document/translation deliverables.
+`riskTier` follows this file's policy (content playbooks `medium`, escalated to `high` where a
+high-stakes sub-domain requires credentialed expert sign-off; tooling/infra `low`;
+provenance/eval/governance `medium`).
+
+**Fan-out:** none. The plan does not enumerate a concrete language set, zone set, or per-item list to
+fan out across — languages and partner-prioritized hazards/regions are explicitly **TO BE SECURED**.
+Each backlog row is therefore emitted as **one representative task**. The localization tasks
+(`l10n-017`, `l10n-026`) and partner-driven content expansion (`content-019`) note that concrete
+locales/items expand once a partner or community confirms scope. No languages, datasets, documents,
+or beneficiaries were fabricated.
+
+**Guardrails preserved (per CLAUDE.md refusal policy):** high-stakes content tasks (`content-005`,
+`content-008`, `content-013`, `content-016`, `content-019`, `content-022`, `content-023`) carry the
+credentialed-expert sign-off requirement, the three mandatory screens, `approvedBy != reviewedBy`,
+and a "no medical/eligibility/treatment determinations — refer out via `whenToCallAProfessional`"
+constraint in their `context`/`acceptanceCriteria`. No task authors refused content.
+
+| Milestone | Task IDs |
+| --- | --- |
+| M0 | `arch-001` (seed), `data-002`, `ci-003`, `site-004`, `content-005` |
+| M1 | `tool-006`, `site-007`, `content-008`, `content-009`, `a11y-010` |
+| M2 | `gov-011`, `ci-012`, `content-013`, `content-014` |
+| M3 | `i18n-015`, `content-016`, `l10n-017` |
+| M4 | `partner-018`, `content-019`, `deploy-020`, `ops-021` |
+| Backlog | `content-022`, `content-023`, `content-024`, `design-025`, `l10n-026`, `data-027`, `ops-028`, `sec-029` |
+
+Total: 29 task files (`climate-adaptation-guides-<id>.json`), all schema-valid.

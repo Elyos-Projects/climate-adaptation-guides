@@ -1,0 +1,36 @@
+{
+  "id": "climate-adaptation-guides-deploy-020",
+  "title": "Production deployment + content-versioning + \"not official / not advice\" disclaimer + attribution",
+  "project": "climate-adaptation-guides",
+  "type": "code",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "civic",
+    "software"
+  ],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "Production deployment puts the guidance in front of real beneficiaries over HTTPS with content-versioning so corrections propagate. A visible 'not official / not professional advice' disclaimer plus CC-BY attribution and trademark terms protect both users and cited bodies. It depends on a11y hardening (a11y-010) and i18n (i18n-015).",
+  "objective": "Deploy the static production build with content-versioning, a visible non-official/not-advice disclaimer, CC-BY attribution, and the published machine-readable export.",
+  "acceptanceCriteria": [
+    "Static production build deployed over HTTPS; content-versioning so corrections propagate; machine-readable export published alongside the site",
+    "Visible disclaimer: not an official government/agency product, not professional advice; CC-BY attribution + trademark terms present; no cited-body logos/marks reused",
+    "No telemetry/PII egress in production (consistent with the no-telemetry CI gate)",
+    "No secrets, tokens, or API keys appear in committed files or deploy config"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "A pull request adding the production deploy config, content-versioning, disclaimer, and attribution.",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}
