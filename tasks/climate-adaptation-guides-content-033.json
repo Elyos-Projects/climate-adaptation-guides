@@ -1,0 +1,34 @@
+{
+  "id": "climate-adaptation-guides-content-033",
+  "title": "Add active-emergency banner (activeEmergencyNote) to all playbooks — distinct from the professional-advice disclaimer",
+  "project": "climate-adaptation-guides",
+  "type": "writing",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": ["climate-adaptation", "environment", "public-safety", "civic"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "small",
+  "status": "open",
+  "context": "PLAN.md v0.2 added a required 'activeEmergencyNote' element to the playbook schema — a distinct, visible disclaimer separate from the professional-advice line (whenToCallAProfessional): 'In an active emergency, follow your local emergency management and official alerts — this is preparation guidance, not real-time instruction.' The plan specifically notes that users will reach for a cooling-centre or flood playbook mid-event (the climate analog of a medical disclaimer), so this banner must be visibly surfaced in the rendered site, not folded into the whenToCallAProfessional section. Content task content-014 covers the 'not advice' + when-to-call-a-pro pass but does NOT add this distinct active-emergency element. This task is a targeted content pass to add the activeEmergencyNote across the corpus. It depends on the v0.2 schema extension (data-031) that adds the activeEmergencyNote field.",
+  "objective": "Add a correct, distinct 'activeEmergencyNote' field to every existing playbook, clearly conveying that the playbook is preparation guidance not real-time emergency instruction, and distinct from the whenToCallAProfessional entry.",
+  "acceptanceCriteria": [
+    "Every existing playbook carries an 'activeEmergencyNote' field with language equivalent to: 'In an active emergency, follow your local emergency management and official alerts — this playbook is preparation guidance, not real-time instruction'",
+    "The activeEmergencyNote is distinct from and does not replace 'whenToCallAProfessional'; both fields are present and serve separate purposes",
+    "The note is rendered visibly in the static site (e.g. as a prominent banner or callout block) and is not buried in body text — site rendering must surface it at playbook top or in a consistent, prominent location",
+    "CI schema validation (ci-032 or data-031) confirms 'activeEmergencyNote' presence and blocks merge if absent",
+    "Every playbook change is reviewed by a content reviewer distinct from the author, with a PR-tied review-log entry recording the screens pass",
+    "No playbook's activeEmergencyNote contains treatment instructions, real-time hazard predictions, or emergency routing directions — only a referral to local emergency management and official alerts"
+  ],
+  "resources": [
+    "PLAN.md",
+    "tasks/climate-adaptation-guides-content-014.json",
+    "tasks/climate-adaptation-guides-data-031.json",
+    "tasks/climate-adaptation-guides-ci-032.json"
+  ],
+  "output": "/content/playbooks/ (activeEmergencyNote field added to every playbook; site rendering updated to surface it visibly)",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

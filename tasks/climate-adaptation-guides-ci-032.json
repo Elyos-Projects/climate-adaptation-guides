@@ -1,0 +1,34 @@
+{
+  "id": "climate-adaptation-guides-ci-032",
+  "title": "CI: plain-language readability gate + source-edition/archived-snapshot presence check",
+  "project": "climate-adaptation-guides",
+  "type": "code",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": ["climate-adaptation", "environment", "civic", "software"],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "PLAN.md v0.2 added two new CI gate requirements not present in the v0.1 CI task (ci-003): (1) a plain-language readability gate that enforces the metric and target from ADR #7 (arch-030) on every playbook before it can merge — making 'plain language' a measured CI attribute, not an aspiration; and (2) a source-edition + archived-snapshot presence check that asserts every Citation in a playbook carries a sourceEdition (assessment cycle) and an archivedSnapshotUrl (Wayback/Perma.cc), blocking merges where these are absent. The content-hash field on Citation is also a target for CI validation: it should detect whether the retrieved content hash matches what was recorded. These gates depend on the v0.2 schema (data-031) and the plain-language ADR (arch-030).",
+  "objective": "Add two new CI gates: (1) a plain-language readability check that scores every playbook against the ADR #7 metric and target, failing on out-of-range content; and (2) a source-edition + archived-snapshot presence validator that blocks merge if any Citation is missing sourceEdition or archivedSnapshotUrl.",
+  "acceptanceCriteria": [
+    "CI fails if any playbook's readable text scores outside the target reading grade/level defined in ADR #7 (arch-030); the gate applies to all human-readable sections (why, steps, equityConsiderations, maladaptationWarnings, whenToCallAProfessional, activeEmergencyNote) and the failure message names the offending section and score",
+    "For non-English playbooks, the gate applies the per-locale policy from ADR #7 (e.g. per-locale override, proxy metric, or human-attestation bypass recorded in frontmatter)",
+    "CI fails if any Citation in a playbook is missing sourceEdition, archivedSnapshotUrl, or contentHash; the failure message names the playbook and the offending source",
+    "Both new gates run on every PR alongside the existing ci-003 gates and block merge on failure",
+    "The readability gate and the source-edition/snapshot gate are independently skippable per-playbook only via an explicit, code-reviewed override flag (e.g. a frontmatter field) — not silently ignored",
+    "No secrets, tokens, or API keys appear in CI config, scripts, or committed files"
+  ],
+  "resources": [
+    "PLAN.md",
+    "tasks/climate-adaptation-guides-ci-003.json",
+    "tasks/climate-adaptation-guides-arch-030.json",
+    "tasks/climate-adaptation-guides-data-031.json"
+  ],
+  "output": "A pull request adding the plain-language readability gate and source-edition/archived-snapshot presence check to CI, integrated alongside the existing ci-003 gates",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}

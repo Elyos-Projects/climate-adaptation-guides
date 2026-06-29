@@ -1,0 +1,35 @@
+{
+  "id": "climate-adaptation-guides-data-031",
+  "title": "Extend playbook schema for v0.2: contextCaveats, claims[], activeEmergencyNote, supersededBy/staleFlag, and Citation edition-pinning",
+  "project": "climate-adaptation-guides",
+  "type": "data",
+  "lane": "donated",
+  "priority": "high",
+  "domain": ["climate-adaptation", "environment", "civic", "software"],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "dataset",
+  "tokenEstimate": "small",
+  "status": "open",
+  "context": "PLAN.md v0.2 introduced five new required schema elements not present in the v0.1 schema defined by data-002: (1) a required 'contextCaveats' field capturing jurisdiction, infrastructure assumptions, and a transferability note — distinct from 'appliesTo', which is climate-zone-only; (2) a required 'claims[]' array anchoring every quantitative or threshold claim to a specific source, so accuracy is per-claim not just per-playbook; (3) a required 'activeEmergencyNote' element (distinct from 'whenToCallAProfessional') — the active-emergency disclaimer: 'follow your local emergency management and official alerts — this is preparation, not real-time instruction'; (4) optional 'supersededBy' and 'staleFlag' fields for deprecation and user-facing staleness UX; and (5) an enriched 'Citation' type requiring 'sourceEdition' (assessment cycle, e.g. AR6 vs AR7), 'archivedSnapshotUrl' (Wayback/Perma.cc), and 'contentHash' (detects silent upstream edits). These additions depend on arch-001 (content-format ADR) landing first, exactly as data-002 does.",
+  "objective": "Extend the playbook JSON Schema (and any associated TypeScript types) to capture the five v0.2 additions: contextCaveats, claims[], activeEmergencyNote, supersededBy/staleFlag, and the enriched Citation type; update build-time validation to enforce presence of all required new fields.",
+  "acceptanceCriteria": [
+    "Schema adds a required 'contextCaveats' object with sub-fields: jurisdiction, assumptions, and transferabilityNote — build-time validation rejects a playbook missing any of these",
+    "Schema adds a required 'claims[]' array where each entry has at minimum: text (the claim), sourceRef (the specific Citation it is anchored to), and quantitative (bool); build-time validation rejects a playbook with zero claims entries",
+    "Schema adds a required 'activeEmergencyNote' string field distinct from 'whenToCallAProfessional'; build-time validation rejects a playbook missing this field",
+    "Schema adds optional 'supersededBy' (string, id of the replacing playbook) and 'staleFlag' (boolean) fields for deprecation tracking and user-facing staleness UX",
+    "The Citation type is extended with three required fields: sourceEdition (assessment cycle, e.g. 'AR6 WGII' or 'NCA5'), archivedSnapshotUrl (Wayback/Perma.cc archive link), and contentHash (hash of the retrieved text at snapshot time); build-time validation rejects a Citation missing any of these",
+    "A source-geography declaration field (e.g. sourceGeography) is added to the pack or playbook level so the per-pack source-geography declaration required by M1 exit criteria can be recorded",
+    "The updated schema is backward-compatible with the v0.1 schema shape or includes a migration note; all existing sample/fixture playbooks are updated to conform",
+    "No secrets, tokens, or API keys appear in any committed file"
+  ],
+  "resources": [
+    "PLAN.md",
+    "tasks/climate-adaptation-guides-data-002.json",
+    "tasks/climate-adaptation-guides-arch-001.json"
+  ],
+  "output": "Updated /schema/playbook.schema.json (and TypeScript types if applicable) with v0.2 additions; updated sample/fixture playbooks; migration note if needed",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

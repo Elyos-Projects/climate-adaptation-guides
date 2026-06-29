@@ -1,0 +1,33 @@
+{
+  "id": "climate-adaptation-guides-arch-030",
+  "title": "ADR #7: Define plain-language readability metric + target (CI-enforceable, cross-language)",
+  "project": "climate-adaptation-guides",
+  "type": "design-spec",
+  "lane": "donated",
+  "priority": "high",
+  "domain": ["climate-adaptation", "environment", "civic", "software", "accessibility"],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "small",
+  "status": "open",
+  "context": "PLAN.md v0.2 added ADR #7 as a required foundational decision, on equal footing with the content-format ADR (#1) and zone-taxonomy ADR (#6) in arch-001 — it must land before content is authored at scale. The plan explicitly requires plain-language to be enforced as a gated quality attribute in CI, not an aspiration; but reading-grade metrics are English-biased, making multi-language measurement non-trivial. Open question #11 identifies this: 'which readability metric/target is defensible across languages?' This ADR must answer that before the CI gate (ci-032) is built and before playbooks are authored at scale.",
+  "objective": "Record ADR #7: select and document the plain-language readability metric(s) and target reading grade/score used as a CI gate, addressing how the metric applies across languages (given English-biased reading-grade scores), and specify the agreed target so CI and content reviewers have a single, measurable definition of 'plain language'.",
+  "acceptanceCriteria": [
+    "ADR #7 is recorded in-repo, names the chosen readability metric(s) (e.g. Flesch-Kincaid, Automated Readability Index, a multilingual alternative), and records the target reading-grade level or score",
+    "The ADR explicitly addresses the cross-language limitation (English-biased scores) and states how the gate will be applied or adapted for non-English playbooks (e.g. per-locale override, proxy metric, human attestation for non-EN)",
+    "The decision is consistent with the M0 exit criterion: the plain-language readability gate must be operational in CI before the corpus scales beyond the sample playbook",
+    "The ADR is recorded before playbook-at-scale authoring begins (arch-001 ordering applies equally here)",
+    "Options considered, trade-offs, and consequences are stated; the ADR notes that 'plain language' is a hard gate enforced in CI, not an aspiration",
+    "No secrets, tokens, or API keys appear in any committed file"
+  ],
+  "resources": [
+    "PLAN.md",
+    "tasks/climate-adaptation-guides-arch-001.json",
+    "tasks/climate-adaptation-guides-ci-032.json"
+  ],
+  "output": "docs/adr/007-plain-language-readability-metric.md (or equivalent in-repo ADR location)",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}
