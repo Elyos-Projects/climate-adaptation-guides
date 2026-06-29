@@ -1,0 +1,35 @@
+{
+  "id": "climate-adaptation-guides-content-024",
+  "title": "Low-literacy / easy-read playbook variants",
+  "project": "climate-adaptation-guides",
+  "type": "writing",
+  "lane": "donated",
+  "priority": "low",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "accessibility",
+    "civic"
+  ],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "Low-literacy / easy-read variants make the guidance usable by more people, including those with cognitive disabilities or limited literacy. They must preserve the meaning and safety framing of the source playbooks without dropping the whenToCallAProfessional referral. Requires both accessibility and content review; the author may not approve their own work.",
+  "objective": "Produce low-literacy / easy-read variants of existing playbooks that preserve meaning and safety framing.",
+  "acceptanceCriteria": [
+    "Easy-read variants follow recognized easy-read/plain-language guidance and are accessibility-reviewed",
+    "Each variant preserves the source playbook's meaning, citations, and whenToCallAProfessional referral; no safety information dropped",
+    "Content reviewer (distinct from author) confirms accuracy; PR-tied review-log entry written"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/content/playbooks/ (low-literacy / easy-read variants)",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

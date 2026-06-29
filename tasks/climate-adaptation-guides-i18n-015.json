@@ -1,0 +1,36 @@
+{
+  "id": "climate-adaptation-guides-i18n-015",
+  "title": "i18n framework (message extraction, locale negotiation + safe fallback, build-time completeness check)",
+  "project": "climate-adaptation-guides",
+  "type": "code",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "civic",
+    "software"
+  ],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "To reach non-English-speaking communities the site needs an i18n framework that never shows blank or broken guidance, falling back safely to English. A build-time completeness check keeps partial translations from silently shipping. It builds on the polished site (site-007).",
+  "objective": "Implement the i18n framework: message extraction, locale negotiation with safe fallback to English, and a build-time completeness check.",
+  "acceptanceCriteria": [
+    "Strings are externalized; locale negotiation falls back safely to English (no blank/broken guidance)",
+    "A build-time completeness check runs in CI and fails on missing translations",
+    "Framework works without a client runtime where possible",
+    "No secrets, tokens, or API keys appear in committed files"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "A pull request adding the i18n framework and build-time completeness check.",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}

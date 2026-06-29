@@ -1,0 +1,35 @@
+{
+  "id": "climate-adaptation-guides-site-007",
+  "title": "Print/offline-friendly per-playbook output + faceted browse/search polish",
+  "project": "climate-adaptation-guides",
+  "type": "code",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "civic",
+    "software"
+  ],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "Beneficiaries in a climate event may have poor or no connectivity, so each playbook needs print/offline-friendly output, and the browse/search experience needs polish to stay usable under stress. This builds on the site skeleton (site-004).",
+  "objective": "Add print/offline-friendly per-playbook output and polish the faceted browse/search experience.",
+  "acceptanceCriteria": [
+    "Each playbook has a print/offline-friendly output (e.g. printable page / downloadable bundle) that renders the full guidance without a network connection",
+    "Faceted browse and search are polished and usable, accessibility-reviewed with no critical axe violations",
+    "No secrets, tokens, or API keys appear in committed files"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "A pull request adding print/offline per-playbook output and browse/search polish.",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}

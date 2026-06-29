@@ -1,0 +1,36 @@
+{
+  "id": "climate-adaptation-guides-content-013",
+  "title": "Add >= 3 more reviewed playbooks (wildfire-smoke for school/clinic; heat for household) to reach >= 6",
+  "project": "climate-adaptation-guides",
+  "type": "writing",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "public-safety",
+    "civic"
+  ],
+  "riskTier": "high",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "large",
+  "status": "open",
+  "context": "This grows the corpus to at least six reviewed playbooks, including wildfire-smoke guidance for schools/clinics and heat guidance for households. Wildfire-smoke and heat are health-stakes, so this content carries public-health sign-off and links out instead of giving medical treatment instructions. The author may not approve their own work; it depends on the M0 sample (content-005) and screen enforcement (ci-012).",
+  "objective": "Author at least three more reviewed, screened playbooks (incl. wildfire-smoke for school/clinic and heat for household) to bring the corpus to >= 6.",
+  "acceptanceCriteria": [
+    "Wildfire-smoke (school/clinic) content carries public-health sign-off; no medical treatment instructions (link out); equity centres respiratory-vulnerable populations",
+    "Each new playbook is source-cited with retrieval date, license, and reusePermitted recorded; all three screens completed and recorded",
+    "Corpus reaches >= 6 reviewed playbooks total; each escalated/high-stakes playbook carries a recorded expert sign-off",
+    "approver distinct from author; PR-tied review-log entry written for each playbook"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/content/playbooks/ (wildfire-smoke-school-clinic.md, heat-household.md, plus one more to reach >= 6)",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

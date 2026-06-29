@@ -1,0 +1,37 @@
+{
+  "id": "climate-adaptation-guides-content-005",
+  "title": "Sample playbook: \"Run a community cooling centre in an extreme-heat event\" (source-cited + three screens + heat-health expert sign-off)",
+  "project": "climate-adaptation-guides",
+  "type": "writing",
+  "lane": "donated",
+  "priority": "high",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "public-safety",
+    "civic"
+  ],
+  "riskTier": "high",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "small",
+  "status": "open",
+  "context": "This is the first real playbook and the template for the corpus: practical extreme-heat guidance for community actors running a cooling centre. It is high-stakes (heat is deadly), so it carries a credentialed heat-health/public-health expert sign-off and must not give medical treatment instructions. The author may not approve their own work and every claim must be traceable to an authoritative, license-checked source.",
+  "objective": "Write the source-cited \"Run a community cooling centre in an extreme-heat event\" playbook with all three screens completed and a heat-health expert sign-off recorded.",
+  "acceptanceCriteria": [
+    "Every claim is traceable to a cited authoritative source (US Climate Resilience Toolkit / CDC / NCA / WHO heat-health, etc.) with retrieval date, license, and reusePermitted recorded; no verbatim copying of restricted text; no reproduced figures/logos",
+    "All three screens completed and recorded: maladaptation (avoids AC-only lock-in / grid-strain framing; addresses access for those without transport), equity (centres elderly, disabled, unhoused, low-income, isolated residents), non-partisan (action-first, no blame/advocacy)",
+    "whenToCallAProfessional present (heat-illness symptoms to emergency medical services / clinician; not treatment instructions)",
+    "Heat-health expert sign-off recorded (qualified public-health/medical professional), by an approver distinct from the author",
+    "A PR-tied, append-only review-log entry is written (PR #, commit SHA, contentVersion, reviewer + approver + expert, sources checked + license determinations, three screen results)"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/content/playbooks/cooling-centre-extreme-heat.md",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

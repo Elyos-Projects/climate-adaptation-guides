@@ -1,0 +1,36 @@
+{
+  "id": "climate-adaptation-guides-l10n-026",
+  "title": "Reach >= 3 fully localized languages (UI + key playbooks)",
+  "project": "climate-adaptation-guides",
+  "type": "writing",
+  "lane": "donated",
+  "priority": "low",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "i18n",
+    "civic"
+  ],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "translation",
+  "tokenEstimate": "large",
+  "status": "open",
+  "context": "This expands localization to at least three fully localized languages for the UI and key playbooks, each accuracy-reviewed for meaning. The specific languages are partner/community-driven and not yet enumerated in the plan, so this is one representative expansion task rather than a fan-out across named languages. Translations keep a source-compatible license (CC-BY-4.0; never relicense restricted source).",
+  "objective": "Reach >= 3 fully localized languages (UI + key playbooks), each accuracy-reviewed for meaning.",
+  "acceptanceCriteria": [
+    "All assets/strings for >= 3 languages have complete UI localization and key playbooks translated, each accuracy-reviewed for meaning (competent speaker + domain-accuracy re-check)",
+    "Each locale passes the build-time completeness check with safe English fallback verified",
+    "Derivative-content license/attribution respected; contentLicense = CC-BY-4.0; never relicense restricted source",
+    "Specific languages are set once partners/communities confirm them; concrete locales expand on confirmation"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/content/i18n/ (>= 3 fully localized languages)",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

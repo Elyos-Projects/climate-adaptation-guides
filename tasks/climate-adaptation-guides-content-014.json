@@ -1,0 +1,36 @@
+{
+  "id": "climate-adaptation-guides-content-014",
+  "title": "\"Not advice\" + when-to-call-a-pro framing pass across all existing playbooks",
+  "project": "climate-adaptation-guides",
+  "type": "writing",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "public-safety",
+    "civic"
+  ],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "small",
+  "status": "open",
+  "context": "Every playbook must be clearly framed as general, non-official, not-professional-advice guidance with a clear when-to-call-a-professional referral, so this is a consistency pass across the whole corpus. It reduces the risk of readers treating guidance as a substitute for qualified help. It depends on the expanded corpus (content-013).",
+  "objective": "Apply a consistent \"not advice\" and when-to-call-a-professional framing pass across all existing playbooks.",
+  "acceptanceCriteria": [
+    "Every existing playbook carries a clear 'not official / not professional advice' framing",
+    "Every existing playbook has a whenToCallAProfessional section pointing to the appropriate qualified professional for its sub-domain",
+    "No playbook contains treatment, eligibility, or other refused high-stakes determinations; such content is replaced with a referral",
+    "Changes are reviewed by a content reviewer distinct from the author with a PR-tied review-log entry"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/content/playbooks/ (not-advice + when-to-call-a-pro framing pass across the corpus)",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

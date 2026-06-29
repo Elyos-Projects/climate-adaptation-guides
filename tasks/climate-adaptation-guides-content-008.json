@@ -1,0 +1,36 @@
+{
+  "id": "climate-adaptation-guides-content-008",
+  "title": "Playbook pack: urban-flooding for one climate zone (neighbourhood + local-gov actors)",
+  "project": "climate-adaptation-guides",
+  "type": "writing",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "public-safety",
+    "civic"
+  ],
+  "riskTier": "high",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "Urban-flooding guidance for one climate zone, aimed at neighbourhood and local-government actors. It is high-stakes because flood-control choices can shift risk onto others and structural/coastal works require licensed engineering judgment. Any structural content needs licensed civil/coastal-engineer sign-off or must be cut to planning-only with a referral. The author may not approve their own work.",
+  "objective": "Write the urban-flooding playbook pack for one climate zone covering neighbourhood and local-gov actors, source-cited and fully screened.",
+  "acceptanceCriteria": [
+    "Source-cited to authoritative guidance; maladaptation screen explicitly addresses risk-shifting (e.g. barriers/seawalls that displace flooding) and lock-in; equity + non-partisan screens recorded",
+    "Any structural/coastal-works content carries licensed civil/coastal-engineer sign-off, or is cut to planning-only with whenToCallAProfessional pointing to a licensed engineer",
+    "Zone applicability (appliesTo) is set from the ADR-#6 taxonomy",
+    "whenToCallAProfessional present; approver distinct from author; PR-tied review-log entry written with the three screen results"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/content/playbooks/urban-flooding-<zone>.md",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

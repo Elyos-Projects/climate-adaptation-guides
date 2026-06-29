@@ -1,0 +1,36 @@
+{
+  "id": "climate-adaptation-guides-gov-011",
+  "title": "Expert-sign-off process + credential bar per sub-domain (recruit + document)",
+  "project": "climate-adaptation-guides",
+  "type": "research",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": [
+    "climate-adaptation",
+    "governance",
+    "public-safety",
+    "civic"
+  ],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "High-stakes playbooks are only trustworthy if a credentialed expert has signed off, so the project documents the credential bar per sub-domain and recruits real reviewers. This is governance infrastructure that the content corpus depends on. It builds on the M0 sample (content-005).",
+  "objective": "Document the per-sub-domain credential bar and sign-off process, and engage at least one real credentialed expert who signs off a playbook beyond the M0 sample.",
+  "acceptanceCriteria": [
+    "Documents the credential bar per sub-domain (civil/coastal engineer; public-health/medical; water/environmental-health) and how sign-offs are recorded and verified",
+    "At least one real credentialed expert is engaged and has signed off >= 1 playbook beyond the M0 sample",
+    "Process specifies that approvedBy must be distinct from reviewedBy and that each sign-off writes a PR-tied review-log entry",
+    "No secrets, tokens, personal contact details, or API keys appear in committed files"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/docs/governance/expert-sign-off-process.md",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

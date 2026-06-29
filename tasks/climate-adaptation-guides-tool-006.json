@@ -1,0 +1,35 @@
+{
+  "id": "climate-adaptation-guides-tool-006",
+  "title": "Authoring + validation tooling (local validate, scaffold new playbook, review-log writer)",
+  "project": "climate-adaptation-guides",
+  "type": "code",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "civic",
+    "software"
+  ],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "To let non-engineer contributors add playbooks safely, the project needs local authoring and validation tooling that mirrors CI and enforces the review gates. This lowers the barrier to growing the corpus without weakening the safety screens. It depends on the schema (data-002) and CI gates (ci-003).",
+  "objective": "Provide tooling to scaffold a new playbook, validate it locally with the same checks as CI, and generate a correctly-formatted PR-tied review-log entry.",
+  "acceptanceCriteria": [
+    "A contributor can scaffold a new playbook conforming to the schema, validate it locally (same checks as CI), and generate a correctly-formatted PR-tied review-log entry",
+    "Tooling refuses to mark a playbook approved without the three screens and (if flagged) expert sign-off recorded",
+    "No secrets, tokens, or API keys appear in committed files"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "A pull request adding the local authoring/validation CLI and review-log writer.",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}

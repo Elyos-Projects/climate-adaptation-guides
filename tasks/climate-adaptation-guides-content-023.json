@@ -1,0 +1,35 @@
+{
+  "id": "climate-adaptation-guides-content-023",
+  "title": "Extreme-storm / wind playbook pack",
+  "project": "climate-adaptation-guides",
+  "type": "writing",
+  "lane": "donated",
+  "priority": "low",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "public-safety",
+    "civic"
+  ],
+  "riskTier": "high",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "An extreme-storm and high-wind playbook pack. It is high-stakes: structural-protection content needs engineer sign-off and health content needs public-health sign-off, applied as relevant. Escalated content is gated behind the appropriate credentialed sign-off or referred out; the author may not approve their own work.",
+  "objective": "Write the extreme-storm / wind playbook pack, source-cited and fully screened, with engineer/public-health sign-off as applicable.",
+  "acceptanceCriteria": [
+    "Source-cited to authoritative guidance with retrieval date, license, and reusePermitted recorded; all three screens recorded",
+    "Structural-protection content carries engineer sign-off; health content carries public-health sign-off; otherwise cut to planning-only with whenToCallAProfessional referrals",
+    "appliesTo set from the ADR-#6 taxonomy; approver distinct from author; PR-tied review-log entry written"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/content/playbooks/extreme-storm-wind/ (playbook pack)",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

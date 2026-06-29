@@ -1,0 +1,36 @@
+{
+  "id": "climate-adaptation-guides-content-016",
+  "title": "Expand coverage: >= 3 hazards each for >= 2 climate zones",
+  "project": "climate-adaptation-guides",
+  "type": "writing",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "public-safety",
+    "civic"
+  ],
+  "riskTier": "high",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "large",
+  "status": "open",
+  "context": "This broadens the corpus so at least two distinct climate zones each have at least three hazards covered, making the commons useful across regions. It is high-stakes content, so escalated playbooks carry expert sign-off and each playbook's zone applicability is taxonomy-correct. The author may not approve their own work; it depends on content-013.",
+  "objective": "Expand the corpus so >= 3 hazards are each covered for >= 2 distinct climate zones, with a coverage matrix.",
+  "acceptanceCriteria": [
+    "Coverage matrix shows >= 3 hazards each covered for >= 2 distinct climate zones",
+    "Each playbook's appliesTo is zone-correct per the ADR-#6 taxonomy",
+    "Escalated/high-stakes playbooks carry recorded expert sign-off; all three screens recorded per playbook",
+    "Each playbook is source-cited (retrieval date, license, reusePermitted); approver distinct from author; PR-tied review-log entries written"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/content/playbooks/ (>= 3 hazards x >= 2 climate zones) plus a coverage matrix",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

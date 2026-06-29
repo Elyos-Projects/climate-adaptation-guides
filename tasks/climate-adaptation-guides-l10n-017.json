@@ -1,0 +1,36 @@
+{
+  "id": "climate-adaptation-guides-l10n-017",
+  "title": "First non-English locale (UI + >= 1 playbook), accuracy-reviewed",
+  "project": "climate-adaptation-guides",
+  "type": "writing",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": [
+    "climate-adaptation",
+    "environment",
+    "i18n",
+    "civic"
+  ],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "translation",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "The first non-English locale translates the UI and at least one playbook, reviewed for meaning (not just fluency) against the source. The specific language is not yet enumerated in the plan (TO BE SECURED with a partner), so this is one representative locale task rather than a fan-out across named languages. It depends on the i18n framework (i18n-015) and expanded coverage (content-016).",
+  "objective": "Deliver the first non-English locale: translated UI plus >= 1 playbook, accuracy-reviewed against the source.",
+  "acceptanceCriteria": [
+    "Translation is accuracy-reviewed for meaning (not just fluency) against the source playbook by a competent speaker paired with a domain-accuracy re-check",
+    "Derivative-content license/attribution respected; contentLicense = CC-BY-4.0 (source content is CC-BY; never relicense restricted source)",
+    "UI completeness check is green for the locale; safe English fallback verified",
+    "Specific target language is set once a partner/community confirms it; this task represents one locale and expands per l10n-026"
+  ],
+  "resources": [
+    "PLAN.md",
+    "TASKS.md",
+    "https://toolkit.climate.gov/"
+  ],
+  "output": "/content/i18n/<locale>/ (translated UI + >= 1 playbook)",
+  "requestor": "TBD",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}
