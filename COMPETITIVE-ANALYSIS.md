@@ -1,6 +1,6 @@
 # Competitive + Improvement Analysis — climate-adaptation-guides
 
-> Scope: rigorous review of `PLAN.md` (v0.1.0, 2026-06-28) for the Elyos good-deed project
+> Scope: rigorous review of `PLAN.md` (v0.1.0, 2026-06-28) for the Hee-Lee Oss good-deed project
 > **climate-adaptation-guides** — an open, plain-language, region-aware, equity-focused commons of
 > source-cited community climate-adaptation *playbooks* (heat, urban flooding, drought, wildfire
 > smoke, coastal). Lane: donated. Risk tier: medium (escalating to high). Web-researched and cited.
@@ -232,7 +232,7 @@ That intersection is the open lane.
 
 The plan already differentiates from **proper-prepper** (offline-first PWA) by going content-first/
 static. The deeper opportunity is a **shared "sourced-guidance engine"** factored out of this project
-and reused across the Elyos environment/public-safety track:
+and reused across the Hee-Lee Oss environment/public-safety track:
 
 - **Reusable sourced-guidance engine (the perpendicular bet).** The triple-screen + provenance/
   `reusePermitted` log + citation/license CI check + faceted static site + JSON export + i18n is
@@ -251,7 +251,7 @@ and reused across the Elyos environment/public-safety track:
 - **Parallel content packs (same engine, new corpus):** wildfire-smoke for schools/clinics; coastal-
   storm for small ports; extreme-cold; air-quality. Each is a content lane on identical tooling.
 - **Shared zone taxonomy + provenance vocabulary** (ADR #6) can be published as a tiny standalone
-  package other Elyos environment projects cite, avoiding divergent region tagging.
+  package other Hee-Lee Oss environment projects cite, avoiding divergent region tagging.
 
 The strategic move: treat climate-adaptation-guides as the **reference implementation** of the
 sourced-guidance engine, and harvest the engine for the rest of Track 7.

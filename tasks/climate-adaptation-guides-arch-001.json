@@ -21,9 +21,9 @@
     "No secrets, tokens, or API keys appear in any ADR or committed file"
   ],
   "resources": [
-    "C:\\code\\elyos\\planning\\projects\\climate-adaptation-guides\\PLAN.md",
-    "C:\\code\\elyos\\docs\\good-deed-definition.md",
-    "C:\\code\\elyos\\packages\\schema\\src\\schemas.ts",
+    "C:\\code\\hee-lee-oss\\planning\\projects\\climate-adaptation-guides\\PLAN.md",
+    "C:\\code\\hee-lee-oss\\docs\\good-deed-definition.md",
+    "C:\\code\\hee-lee-oss\\packages\\schema\\src\\schemas.ts",
     "https://toolkit.climate.gov/"
   ],
   "output": "A pull request adding the foundational ADRs (content format first, site generator, export shape, hosting, print/offline, and climate-zone taxonomy) that gate the playbook schema and authoring pipeline.",

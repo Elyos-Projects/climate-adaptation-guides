@@ -15,7 +15,7 @@
   "deliverable": "document",
   "tokenEstimate": "small",
   "status": "open",
-  "context": "Elyos measures success as outcomes delivered to real beneficiaries, so the project needs a privacy-preserving, no-telemetry outcomes process based on adopter self-report, plus a content re-review cadence to keep guidance fresh. This is governance/ops infrastructure. It depends on securing a partner (partner-018).",
+  "context": "Hee-Lee Oss measures success as outcomes delivered to real beneficiaries, so the project needs a privacy-preserving, no-telemetry outcomes process based on adopter self-report, plus a content re-review cadence to keep guidance fresh. This is governance/ops infrastructure. It depends on securing a partner (partner-018).",
   "objective": "Document a privacy-preserving outcomes-tracking process (adopter self-report) and a content re-review cadence.",
   "acceptanceCriteria": [
     "Documented, privacy-preserving outcomes process (adopter self-report; no telemetry) using the standard template (adopter, period, channels, region(s)/language(s), distinct actors reached (confirmed), flagged estimates, de-dup notes, outcomes note) over a rolling 12-month window",

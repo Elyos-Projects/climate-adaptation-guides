@@ -2,9 +2,9 @@
 
 > Status: Draft · Version: 0.2.0 · Last updated: 2026-06-29 · Owner: TBD (maintainer) · Lane: donated
 
-## How these tasks map to Elyos
+## How these tasks map to Hee-Lee Oss
 
-Each task below becomes an Elyos **Task JSON** validated against
+Each task below becomes a Hee-Lee Oss **Task JSON** validated against
 `packages/schema/src/schemas.ts`. Field mapping:
 
 - `id` — stable slug ID, e.g. `climate-adaptation-guides-arch-001`.
@@ -260,7 +260,7 @@ covered for ≥ 2 climate zones.
 cadence operational. This satisfies the project-level *Definition of Shipped (partner-adopted)*.
 
 **Decision point (so a finished corpus isn't stranded):** if no partner is secured by **6 months
-after the M4 production build is ready**, the steward + Elyos governance declare **"Publicly Shipped
+after the M4 production build is ready**, the steward + Hee-Lee Oss governance declare **"Publicly Shipped
 (generic public good)"** — criteria (1)–(5) met, deployed and distributed via
 adaptation/mutual-aid/community channels, outcomes tracked by best-effort self-report. A later
 partner endorsement upgrades the status rather than re-opening launch.
@@ -313,9 +313,9 @@ task, so `fundedBudgetUsd` is correctly omitted.
     "No secrets, tokens, or API keys appear in any ADR or committed file"
   ],
   "resources": [
-    "C:\\code\\elyos\\planning\\projects\\climate-adaptation-guides\\PLAN.md",
-    "C:\\code\\elyos\\docs\\good-deed-definition.md",
-    "C:\\code\\elyos\\packages\\schema\\src\\schemas.ts",
+    "C:\\code\\hee-lee-oss\\planning\\projects\\climate-adaptation-guides\\PLAN.md",
+    "C:\\code\\hee-lee-oss\\docs\\good-deed-definition.md",
+    "C:\\code\\hee-lee-oss\\packages\\schema\\src\\schemas.ts",
     "https://toolkit.climate.gov/"
   ],
   "output": "A pull request adding the foundational ADRs (content format first, site generator, export shape, hosting, print/offline, and climate-zone taxonomy) that gate the playbook schema and authoring pipeline.",
@@ -330,7 +330,7 @@ task, so `fundedBudgetUsd` is correctly omitted.
 ## Generated task index
 
 Every backlog row above now has a machine-readable, schema-valid `tasks/<id>.json` (validated
-against the Elyos taskSchema). All tasks are `lane: donated`, `status: open`, `verifiedNeed: false`,
+against the Hee-Lee Oss taskSchema). All tasks are `lane: donated`, `status: open`, `verifiedNeed: false`,
 `requestor: "TBD"` (honest defaults: no partner secured yet). `outputLicense` is `MIT` for
 code/`pr` deliverables and `CC-BY-4.0` for content/dataset/document/translation deliverables.
 `riskTier` follows this file's policy (content playbooks `medium`, escalated to `high` where a

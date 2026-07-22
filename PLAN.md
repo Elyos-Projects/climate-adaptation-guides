@@ -526,11 +526,11 @@ high-stakes-touching playbook; (3) is browsable, machine-readable (open export),
 print/offline-friendly; (4) collects no telemetry/PII; (5) meets WCAG 2.2 AA; and (6) is
 **adopted/endorsed by a named partner community/organization and available in that community's
 priority region(s) and language(s).** Until a partner is secured, criterion (6) is **outstanding**
-and the project is "publicly usable" but not yet "shipped" by Elyos's *delivered, not merged* bar.
+and the project is "publicly usable" but not yet "shipped" by Hee-Lee Oss's *delivered, not merged* bar.
 
 **"Publicly Shipped (generic public good)" success state.** Criteria (1)–(5) can be met without a
 partner. If, by a **decision point 6 months after the M4 production build is ready**, no partner is
-secured, the steward + Elyos governance may declare **"Publicly Shipped (generic public good)"** —
+secured, the steward + Hee-Lee Oss governance may declare **"Publicly Shipped (generic public good)"** —
 deployed, announced, and distributed via adaptation/mutual-aid/community channels, outcomes tracked
 by best-effort self-report. A later partner endorsement upgrades the status rather than gating
 launch.
@@ -593,7 +593,7 @@ on M2 (stable, gated content to localize). M4 depends on M3 and on the **partner
 ## Work breakdown
 
 The itemized, schema-mapped backlog lives in **TASKS.md**, organized by the M0–M4 milestones above.
-Each task maps to an Elyos Task JSON (see schema), is sized (small/medium/large), risk-tagged, and
+Each task maps to a Hee-Lee Oss Task JSON (see schema), is sized (small/medium/large), risk-tagged, and
 names a reviewer. TASKS.md also includes acceptance criteria for the most important tasks per
 milestone, milestone Definitions of Done, a backlog, and a complete example Task JSON.
 
@@ -611,7 +611,7 @@ milestone, milestone Definitions of Done, a backlog, and a complete example Task
   into communities' hands.
 - **Partner / requestor: TO BE SECURED** — a named community/local-gov/adaptation org confirming
   need (hazards, regions, actors, languages) and ultimately endorsing/adopting.
-- **Elyos governance/board:** arbitrates edge cases, risk-tier and non-partisan decisions per the
+- **Hee-Lee Oss governance/board:** arbitrates edge cases, risk-tier and non-partisan decisions per the
   good-deed definition and conflict-of-interest checklist.
 
 ## Dependencies & integrations
@@ -624,7 +624,7 @@ milestone, milestone Definitions of Done, a backlog, and a complete example Task
 - **Tooling/libraries:** static site generator (TBD ADR), schema/validation (e.g. Zod/Ajv), test
   stack (Vitest, axe-core/pa11y), link checker, print/PDF tooling.
 - **Hosting:** static host (GitHub Pages / Netlify / Cloudflare Pages) — no app server.
-- **Elyos pieces:** Task schema (`packages/schema`), CLI workspace prep / PR flow (donated lane),
+- **Hee-Lee Oss pieces:** Task schema (`packages/schema`), CLI workspace prep / PR flow (donated lane),
   good-deed definition & risk-tier governance, review/sign-off process.
 - **Human/expert dependency:** domain reviewers, credentialed experts, and a partner org — the
   gating non-software dependencies.
@@ -655,7 +655,7 @@ concerns: (1) supply-chain risk in build dependencies, (2) third-party script/tr
 
 **Controls.**
 - **No secrets** in the project; nothing to leak. No API keys/tokens/credentials in code, logs, or
-  receipts (per Elyos rule). Static hosting only.
+  receipts (per Hee-Lee Oss rule). Static hosting only.
 - **No telemetry / no PII:** defense in depth — (1) strict CSP with **`connect-src 'none'`** and
   locked-down `script-src`/`img-src`/`font-src 'self'`; (2) a **runtime network-interception E2E**
   that fails the build on any unexpected outbound request; (3) a static CI audit for
@@ -702,7 +702,7 @@ the rigor for free, with **climate-adaptation-guides as the reference implementa
 
 Lower-cost adjacencies on the **same engine, new corpus**: wildfire-smoke for schools/clinics,
 coastal-storm for small ports, extreme-cold, and air-quality content packs; and a tiny standalone
-**shared zone-taxonomy + provenance-vocabulary package** (ADR #6) other Elyos environment projects
+**shared zone-taxonomy + provenance-vocabulary package** (ADR #6) other Hee-Lee Oss environment projects
 cite, avoiding divergent region tagging.
 
 ## Open questions
@@ -740,11 +740,11 @@ cite, avoiding divergent region tagging.
 
 ## References
 
-- Elyos work rules — `C:\code\elyos\CLAUDE.md`
-- Good-deed definition & risk tiers — `C:\code\elyos\docs\good-deed-definition.md`
-- Task schema — `C:\code\elyos\packages\schema\src\schemas.ts`
-- Portfolio roadmap — `C:\code\elyos\planning\ROADMAP.md` (Track 7 — Environment)
-- Sibling plan (style reference) — `C:\code\elyos\planning\projects\proper-prepper\PLAN.md`
+- Hee-Lee Oss work rules — `C:\code\hee-lee-oss\CLAUDE.md`
+- Good-deed definition & risk tiers — `C:\code\hee-lee-oss\docs\good-deed-definition.md`
+- Task schema — `C:\code\hee-lee-oss\packages\schema\src\schemas.ts`
+- Portfolio roadmap — `C:\code\hee-lee-oss\planning\ROADMAP.md` (Track 7 — Environment)
+- Sibling plan (style reference) — `C:\code\hee-lee-oss\planning\projects\proper-prepper\PLAN.md`
 - Authoritative content sources (license-checked per use): IPCC AR6 WGII; US Climate Resilience
   Toolkit / National Climate Assessment / NOAA / EPA / CDC / USDA; UNDRR (Sendai); WHO; UN-Habitat /
   UNEP / WMO; national/sub-national adaptation plans; city/NGO toolkits (C40, ICLEI, Global Covenant
